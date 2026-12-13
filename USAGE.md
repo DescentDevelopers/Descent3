@@ -84,8 +84,7 @@ from this same folder.
    binding, set **Invert** to **Yes** and click **OK**. To restore the default
    direction, set **Invert** to **No**.
 
-You can keep your preferred mouse mode (**Flight Sim** or **Mouselook**) under
-**Adjust Settings**. The **Invert** setting applies to the individual binding.
+This setting works in both **Flight Sim** and **Mouselook** modes.
 
 ## Base directories
 
