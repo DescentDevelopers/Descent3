@@ -80,8 +80,9 @@ from this same folder.
 1. From the main menu, open **Pilots**, select your pilot, then choose
    **Configure** followed by **Configure Controller**.
 2. On the **Joy/Mouse** screen, click the **?** to the left of **pitch**.
-3. Under the mouse Y-axis binding, set **Invert** to **Yes** and click **OK**.
-   To restore the default direction, set **Invert** to **No**.
+3. Find the mouse Y-axis binding (shown as **mse-Y** in English). In that
+   binding, set **Invert** to **Yes** and click **OK**. To restore the default
+   direction, set **Invert** to **No**.
 
 You can keep your preferred mouse mode (**Flight Sim** or **Mouselook**) under
 **Adjust Settings**. The **Invert** setting applies to the individual binding.
