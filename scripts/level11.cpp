@@ -214,6 +214,8 @@ public:
 };
 
 class LevelScript_0000 final : public BaseScript {
+  bool check_restored_controls = false;
+
 public:
   int16_t CallEvent(int event, tOSIRISEventInfo *data);
 };
@@ -2036,7 +2038,7 @@ const char *Goal_names[NUM_GOAL_NAMES] = {"Destroy secondary forcefield generato
                                     "Shoot switches to avoid forcefield",
                                     "Destroy primary forcefield generators",
                                     "Disable secondary forcefield controls",
-                                    "Disable primary forcefield controls",
+                                    "Disable the primary forcefield",
                                     "Get past the blocked entrance",
                                     "Rescue the Prisoner",
                                     "Release the prisoner"};
@@ -2139,6 +2141,10 @@ char STDCALL InitializeDLL(tOSIRISModuleInit *func_list) {
   // Do Goal Index lookups
   for (j = 0; j < NUM_GOAL_NAMES; j++)
     Goal_indexes[j] = Scrpt_FindLevelGoalName(Goal_names[j]);
+
+  // Keep the original lookup for levels that use the old goal name.
+  if (Goal_indexes[4] < 0)
+    Goal_indexes[4] = Scrpt_FindLevelGoalName("Disable primary forcefield controls");
 
   // Do Message Name lookups
   for (j = 0; j < NUM_MESSAGE_NAMES; j++)
@@ -3529,8 +3535,19 @@ int16_t LevelScript_0000::CallEvent(int event, tOSIRISEventInfo *data) {
 
     RestoreGlobalActionCtrs(event_data->fileptr);
     dfRestore(event_data->fileptr);
+
+    // The engine restores level goals after this event. Check once on the next frame.
+    check_restored_controls = ScriptActionCtr_027 > 0;
   } break;
   case EVT_INTERVAL: {
+    // Older saves may have run script 027 without completing the controls goal.
+    if (check_restored_controls) {
+      check_restored_controls = false;
+      const int goal = Goal_indexes[4];
+      if (goal >= 0 && qGoalEnabled(goal) && !qGoalCompleted(goal) && !qGoalFailed(goal))
+        aGoalCompleted(goal, 1);
+    }
+
     // Script 027: All 3 Primary Controls
     if ((ScriptActionCtr_027 < 1) && (((ScriptActionCtr_056 > 0) == true) && ((ScriptActionCtr_055 > 0) == true) &&
                                       ((ScriptActionCtr_054 > 0) == true))) {
@@ -7136,7 +7153,7 @@ Destroy secondary forcefield generator
 Shoot switches to avoid forcefield
 Destroy primary forcefield generators
 Disable secondary forcefield controls
-Disable primary forcefield controls
+Disable the primary forcefield
 Get past the blocked entrance
 Rescue the Prisoner
 Release the prisoner
