@@ -161,6 +161,7 @@ typedef unsigned ct_config_data; // passed by controller system to the outside, 
 //	values for ct_packet.flags
 #define CTPK_ELEMENTACTIVE 0x1 // indicates element was activated but no time/analog information is available.
 #define CTPK_MOUSE 0x2         // this is coming from a mouse device. default is joystick/keyboard.
+#define CTPK_MOUSELOOK_Y 0x4   // The active binding is the mouse Y-axis with mouselook enabled.
 
 //	element values
 const uint8_t CT_X_AXIS = 1, // AXIS constants for ctAxis

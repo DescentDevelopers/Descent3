@@ -489,6 +489,11 @@ void sdlgameController::get_controller_function(int id, ct_type *type, ct_config
 //	temporarily enables or disables a function
 void sdlgameController::enable_function(int id, bool enable) { m_ElementList[id].enabled = enable; }
 
+static bool mouselook_enabled() {
+  return Current_pilot.mouselook_control && GetFunctionMode() == GAME_MODE &&
+         (!(Game_mode & GM_MULTI) || (Netgame.flags & NF_ALLOW_MLOOK));
+}
+
 //	all systems need to implement this function.  this returns information about the controller
 bool sdlgameController::get_packet(int id, ct_packet *packet, ct_format alt_format) {
   float val = 0.0f;
@@ -557,8 +562,11 @@ bool sdlgameController::get_packet(int id, ct_packet *packet, ct_format alt_form
       val = 0.0f;
     }
 
-    if (std::abs(val) > SDL_FLT_EPSILON)
+    if (std::abs(val) > SDL_FLT_EPSILON) {
+      if (m_ElementList[id].ctype[i] == ctMouseAxis && value == CT_Y_AXIS && mouselook_enabled())
+        packet->flags |= CTPK_MOUSELOOK_Y;
       break;
+    }
   }
 
 skip_packet_read:
@@ -1214,16 +1222,7 @@ float sdlgameController::get_axis_value(int8_t controller, uint8_t axis, ct_form
   get_packet(ctfTOGGLE_SLIDEKEY, &key_slide1);
   get_packet(ctfTOGGLE_BANKKEY, &key_bank);
 
-  if ((Current_pilot.mouselook_control && GAME_MODE == GetFunctionMode()) &&
-      // Don't do mouse look if
-      !(
-        // either toggle is happening
-        key_slide1.value || key_bank.value ||
-        // mouselook isn't enabled in multiplayer
-        (Game_mode & GM_MULTI && !(Netgame.flags & NF_ALLOW_MLOOK)) ||
-        // we're in guided missile control
-        Players[Player_num].guided_obj
-      )) {
+  if (mouselook_enabled() && !key_slide1.value && !key_bank.value && !Players[Player_num].guided_obj) {
 
     axis++;
 
