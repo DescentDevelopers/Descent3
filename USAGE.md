@@ -75,6 +75,17 @@ This error means that game data could not be found. Make sure you copied all
 game files to the `D3-open-source` folder, and that you're running the game
 from this same folder.
 
+### How do I invert the mouse Y-axis?
+
+1. From the main menu, open **Pilots**, select your pilot, then choose
+   **Configure** followed by **Configure Controller**.
+2. On the **Joy/Mouse** screen, click the **?** to the left of **pitch**.
+3. Find the mouse Y-axis binding (shown as **mse-Y** in English). In that
+   binding, set **Invert** to **Yes** and click **OK**. To restore the default
+   direction, set **Invert** to **No**.
+
+This setting works in both **Flight Sim** and **Mouselook** modes.
+
 ## Base directories
 
 A base directory is a directory that Descent 3 expects game files to be in. When you run Descent 3, it will try to access many different files. Most of those files need to be stored in a base directory. There are two different types of files that are stored in base directories:
