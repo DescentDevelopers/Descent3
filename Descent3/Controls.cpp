@@ -923,7 +923,9 @@ void DoControllerMovement(game_controls *controls) {
 
   // do standard pitch and heading.
   if (!controls->toggle_slide && !controls->toggle_bank) {
-    controls->pitch_thrust += -ctl_p.value;
+    // Guided control uses pitch thrust, but the mouse should turn the same way as in direct mouselook.
+    const bool guided_mouselook = (ctl_p.flags & CTPK_MOUSELOOK_Y) && Players[Player_num].guided_obj;
+    controls->pitch_thrust += guided_mouselook ? ctl_p.value : -ctl_p.value;
     controls->heading_thrust += ctl_h.value;
   }
 
