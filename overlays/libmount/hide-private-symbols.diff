@@ -1,0 +1,13 @@
+diff --git a/include/strutils.h b/include/strutils.h
+index d034f6b..c670d1d 100644
+--- a/include/strutils.h
++++ b/include/strutils.h
+@@ -19,4 +19,8 @@
+ #include "c.h"
+
++// private, and clashing with libsystemd.
++#define parse_size ul__parse_size
++#define parse_range ul__parse_range
++
+ /* initialize a custom exit code for all *_or_err functions */
+ extern void strutils_set_exitcode(int exit_code);
