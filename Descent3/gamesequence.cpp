@@ -1853,8 +1853,8 @@ void EndLevel(int state) {
 
   if (!(Game_mode & GM_MULTI)) {
 
-    // report the information to the pilot's mission data
-    CurrentPilotUpdateMissionStatus();
+    // Save the pilot on failure and level warp too, but only grant progress on success.
+    CurrentPilotUpdateMissionStatus(state != 1);
     //		Sound_system.StopAllSounds();		-- moved to below because bug was reported that sounds were
     // playing in performance screen
 
