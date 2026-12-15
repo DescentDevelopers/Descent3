@@ -172,6 +172,8 @@ public:
 };
 
 class LevelScript_0000 final : public BaseScript {
+  bool check_restored_engine_core = false;
+
 public:
   int16_t CallEvent(int event, tOSIRISEventInfo *data);
 };
@@ -1641,7 +1643,7 @@ const char *Matcen_names[NUM_MATCEN_NAMES] = {"Aft Matcen1",    "Aft Matcen2",  
 int Matcen_indexes[NUM_MATCEN_NAMES];
 
 #define NUM_GOAL_NAMES 5
-const char *Goal_names[NUM_GOAL_NAMES] = {"ShutdownEngineCore", "Disable Aft Matcen", "Destroy StormTrooper Leader",
+const char *Goal_names[NUM_GOAL_NAMES] = {"Shut down Engine Core", "Disable Aft Matcen", "Destroy StormTrooper Leader",
                                     "Eliminate Remaining StormTroopers", "Reduce Infected Robot Threat"};
 int Goal_indexes[NUM_GOAL_NAMES];
 
@@ -1734,6 +1736,10 @@ char STDCALL InitializeDLL(tOSIRISModuleInit *func_list) {
   // Do Goal Index lookups
   for (j = 0; j < NUM_GOAL_NAMES; j++)
     Goal_indexes[j] = Scrpt_FindLevelGoalName(Goal_names[j]);
+
+  // Keep compatibility with level data that uses the original name.
+  if (Goal_indexes[0] < 0)
+    Goal_indexes[0] = Scrpt_FindLevelGoalName("ShutdownEngineCore");
 
   // Do Message Name lookups
   for (j = 0; j < NUM_MESSAGE_NAMES; j++)
@@ -2793,6 +2799,22 @@ int16_t LevelScript_0000::CallEvent(int event, tOSIRISEventInfo *data) {
 #ifdef ENABLE_CUSTOM_SAVE_AND_RESTORE
     dsCustomRestore(event_data->fileptr);
 #endif
+
+    // The engine restores goals after this event. Check once on the next frame.
+    check_restored_engine_core = ScriptActionCtr_009 > 0 || ScriptActionCtr_010 > 0;
+  } break;
+  case EVT_INTERVAL: {
+    if (check_restored_engine_core) {
+      check_restored_engine_core = false;
+      const int goal = Goal_indexes[0];
+      if (goal >= 0 && !qGoalCompleted(goal) && !qGoalFailed(goal)) {
+        // Only the misfire enables the goal. The core can be shut down before it.
+        if (ScriptActionCtr_009 > 0 && !qGoalEnabled(goal))
+          aGoalEnableDisable(1, goal);
+        if (ScriptActionCtr_010 > 0)
+          aGoalCompleted(goal, 1);
+      }
+    }
   } break;
   case EVT_LEVELSTART: {
     ClearGlobalActionCtrs();
@@ -5377,7 +5399,7 @@ Aft Matcen4
 $$MATCEN_LIST_END
 
 $$GOAL_LIST_START
-ShutdownEngineCore
+Shut down Engine Core
 Disable Aft Matcen
 Destroy StormTrooper Leader
 Eliminate Remaining StormTroopers
