@@ -112,6 +112,8 @@ public:
 };
 
 class LevelScript_0000 final : public BaseScript {
+  bool check_restored_beam_igniter = false;
+
 public:
   int16_t CallEvent(int event, tOSIRISEventInfo *data);
 };
@@ -1138,7 +1140,7 @@ const char *Goal_names[NUM_GOAL_NAMES] = {"Find Three Bypass Connectors",
                                     "Deactivate Beam Emitter Shield",
                                     "Align Mirror Nodes",
                                     "Free Escape Shuttle",
-                                    "Ignite Beam Emitter",
+                                    "Beam Igniter",
                                     "Supply Power to Beam Igniter",
                                     "Find Spare Emitter Lens",
                                     "Replace Emitter Lens",
@@ -1282,6 +1284,10 @@ char STDCALL InitializeDLL(tOSIRISModuleInit *func_list) {
   // Do Goal Index lookups
   for (j = 0; j < NUM_GOAL_NAMES; j++)
     Goal_indexes[j] = Scrpt_FindLevelGoalName(Goal_names[j]);
+
+  // Keep compatibility with level data that uses the original script name.
+  if (Goal_indexes[8] < 0)
+    Goal_indexes[8] = Scrpt_FindLevelGoalName("Ignite Beam Emitter");
 
   // Do Message Name lookups
   for (j = 0; j < NUM_MESSAGE_NAMES; j++)
@@ -1787,8 +1793,19 @@ int16_t LevelScript_0000::CallEvent(int event, tOSIRISEventInfo *data) {
 
     RestoreGlobalActionCtrs(event_data->fileptr);
     dfRestore(event_data->fileptr);
+
+    // Script 035 also counts failed attempts. Only BeamIgnited records success.
+    check_restored_beam_igniter = qUserFlag(17);
   } break;
   case EVT_INTERVAL: {
+    // The engine restores level goals after EVT_RESTORESTATE. Check once on the next frame.
+    if (check_restored_beam_igniter) {
+      check_restored_beam_igniter = false;
+      const int goal = Goal_indexes[8];
+      if (goal >= 0 && qGoalEnabled(goal) && !qGoalCompleted(goal) && !qGoalFailed(goal))
+        aGoalCompleted(goal, 1);
+    }
+
     // Script 067: Update Bypass Connector Display
     if (qUserVarValue(0) != qUserVarValue(12)) {
       aUserVarSet(12, qUserVarValue(0));
@@ -3249,7 +3266,8 @@ int16_t CustomObjectScript_4089::CallEvent(int event, tOSIRISEventInfo *data) {
                     (qObjAnimFrame(Object_handles[26]) == 6.000000f)) {
                   aObjPlayAnim(data->me_handle, 0, 1, 2.000000f, 0);
                   aSoundPlayObject(Sound_indexes[3], data->me_handle, 1.000000f);
-                  aGoalCompleted(Goal_indexes[8], 1);
+                  if (Goal_indexes[8] >= 0)
+                    aGoalCompleted(Goal_indexes[8], 1);
                   aSetLevelTimer(60.000000f, 6);
                   aSetLevelTimer(10.000000f, 7);
                   aShowHUDMessage(Message_strings[27]);
@@ -3838,7 +3856,7 @@ Enable Defense Network Output
 Deactivate Beam Emitter Shield
 Align Mirror Nodes
 Free Escape Shuttle
-Ignite Beam Emitter
+Beam Igniter
 Supply Power to Beam Igniter
 Find Spare Emitter Lens
 Replace Emitter Lens
