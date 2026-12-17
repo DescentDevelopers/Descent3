@@ -50,13 +50,12 @@
 #ifndef __BRIEFPARSE_H_
 #define __BRIEFPARSE_H_
 
-#include "crossplat.h" //for stricmp
+#include <filesystem>
 
 #include "TelComEfxStructs.h"
-#include "grdefs.h"
 
 //	Return codes of ParseBriefing
-#define PBERR_FILENOTEXIST -1
+#define PBERR_FILENOTEXIST (-1)
 #define PBERR_NOERR 0
 
 struct tBriefParseCallbacks {
@@ -86,7 +85,7 @@ struct tTextBufferDesc {
 class CBriefParse {
 public:
   void SetCallbacks(tBriefParseCallbacks *cb);
-  int ParseBriefing(const char *filename);
+  int ParseBriefing(const std::filesystem::path &filename);
 
 private:
   void (*AddTextEffect)(TCTEXTDESC* desc, char *text, char *description, int id) = nullptr;

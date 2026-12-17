@@ -422,7 +422,7 @@ void Localize_ctl_bindings() {
 
   // keyboard translations.
   // no need to do for english!
-  if (Localization_GetLanguage() == LANGUAGE_ENGLISH)
+  if (locdb->GetLanguage() == "en_US")
     return;
 
   size_t n_strings = locdb->LoadBank("bindkey", "bindkey.str");

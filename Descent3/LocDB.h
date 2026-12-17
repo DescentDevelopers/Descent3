@@ -29,6 +29,9 @@ namespace D3 {
 
 class LocDB {
 public:
+  /// List of supported languages
+  static std::vector<std::string> SUPPORTED_LANGUAGES;
+
   /**
    * Load strings from message_file into storage named under name, that will be used for accessing messages
    * @param name name of bank

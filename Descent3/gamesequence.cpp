@@ -1440,8 +1440,6 @@ void DeleteAmbientObjects() {
   }
 }
 
-void Localization_SetLanguage(int type);
-int Localization_GetLanguage(void);
 void LoadLevelText(const std::filesystem::path &level_filename);
 
 // Starts the level, which has already been loaded

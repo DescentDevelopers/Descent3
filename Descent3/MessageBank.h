@@ -109,6 +109,8 @@ public:
    */
   size_t ReloadBank() override;
 
+  static const std::unordered_map<std::string, std::string> LANG_SUFFIXES;
+
 private:
   /**
    * Resolve filename depending on current language.
@@ -126,15 +128,6 @@ private:
    * @param path input file
    */
   void ParseFile(const std::filesystem::path &path);
-
-  const std::unordered_map<std::string, std::string> m_lang_suffixes = {
-    {"en_US", ""},
-    {"de_DE", "_GER"},
-    {"es_ES", "_SPN"},
-    {"it_IT", "_ITN"},
-    {"fr_FR", "_FRN"},
-    {"po_PO", "_POL"},
-  };
 };
 
 

@@ -118,7 +118,7 @@ int Num_languages = std::size(Language_tags);
 
 // The following data, in the anonymous namespace, are static to this file
 namespace {
-int Localization_language = -1;
+int Localization_language = 0;
 
 int String_table_size = 0;
 char **String_table = nullptr;

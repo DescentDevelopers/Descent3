@@ -910,6 +910,7 @@
 
 // Initialization routines for Descent3/Editor
 
+#include <algorithm>
 #include <charconv>
 #include <cinttypes>
 #include <cstring>
@@ -917,10 +918,8 @@
 #include <filesystem>
 #include <regex>
 
-#include "mono.h"
 #include "gametexture.h"
 #include "object.h"
-#include "vecmat.h"
 #include "init.h"
 #include "config.h"
 #include "3d.h"
@@ -1215,6 +1214,7 @@ void SaveGameSettings() {
 
   Database->write("GAME_base_directory", PATH_TO_CSTR(config_base_directory),
                   strlen(PATH_TO_CSTR(config_base_directory)) + 1);
+  Database->write("Language", locdb->GetLanguage().c_str(), strlen(locdb->GetLanguage().c_str()) + 1);
 }
 
 /*
@@ -1280,6 +1280,18 @@ void LoadGameSettings() {
   templen = TEMPBUFFERSIZE;
   if (Database->read("GAME_base_directory", tempbuffer, &templen)) {
     config_base_directory = tempbuffer;
+  }
+
+  templen = TEMPBUFFERSIZE;
+  if (Database->read("Language", tempbuffer, &templen)) {
+    ptrdiff_t pos = std::distance(D3::LocDB::SUPPORTED_LANGUAGES.cbegin(),
+      std::find(D3::LocDB::SUPPORTED_LANGUAGES.cbegin(), D3::LocDB::SUPPORTED_LANGUAGES.cend(), tempbuffer));
+    if (pos < D3::LocDB::SUPPORTED_LANGUAGES.size()) {
+      // Language is supported
+      locdb->SetLanguage(tempbuffer);
+      // TODO: For compatibility with netcon
+      Localization_SetLanguage(static_cast<int>(pos));
+    }
   }
 
   templen = TEMPBUFFERSIZE;
@@ -1578,21 +1590,7 @@ void InitIOSystems(bool editor) {
 
 bool MercInstalled() { return merc_hid > 0; }
 
-extern int Num_languages;
 void InitStringTable() {
-
-  locdb = std::make_unique<D3::LocDB>();
-
-  int language = LANGUAGE_ENGLISH;
-  Database->read("LanguageType", &language, sizeof(language));
-
-  if (language < 0 || language >= Num_languages) {
-    Int3();
-    language = LANGUAGE_ENGLISH;
-  }
-  Localization_SetLanguage(language);
-
-  locdb->SetLanguage("en_US");
   locdb->LoadBank("d3", "D3.str");
   size_t string_count = locdb->GetCount();
 
@@ -1860,6 +1858,9 @@ void InitD3Systems1(bool editor) {
   LOG_INFO << "seeding RNG with " << seed;
   ps_srand(seed);
   srand(seed);
+
+  // Initialize LocDB
+  locdb = std::make_unique<D3::LocDB>();
 
   // perform user i/o system initialization
   INIT_MESSAGE(("Initializing I/O system."));

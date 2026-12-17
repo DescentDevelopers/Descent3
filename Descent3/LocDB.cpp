@@ -23,6 +23,14 @@
 
 namespace D3 {
 
+std::vector<std::string> LocDB::SUPPORTED_LANGUAGES = {
+  "en_US",
+  "de_DE",
+  "es_ES",
+  "it_IT",
+  "fr_FR",
+};
+
 size_t LocDB::LoadBank(const std::string &name, const std::filesystem::path &message_file) {
   const std::filesystem::path file_extension = message_file.extension();
 

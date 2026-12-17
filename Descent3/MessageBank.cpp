@@ -40,6 +40,15 @@ std::shared_ptr<std::string> MessageBank::GetMessage(const std::string &id) {
 
 // MsgBank
 
+const std::unordered_map<std::string, std::string> MsgBank::LANG_SUFFIXES = {
+  {"en_US", ""},
+  {"de_DE", "_GER"},
+  {"es_ES", "_SPN"},
+  {"it_IT", "_ITN"},
+  {"fr_FR", "_FRN"},
+  {"po_PO", "_POL"},
+};
+
 MsgBank::MsgBank(const std::filesystem::path &message_file, const std::string &language) {
   m_current_language = language;
   m_message_path = message_file;
@@ -82,9 +91,9 @@ std::filesystem::path MsgBank::ResolveFilename() {
   }
 
   // Failed, try legacy names
-  if (m_lang_suffixes.find(m_current_language) != m_lang_suffixes.end()) {
+  if (LANG_SUFFIXES.find(m_current_language) != LANG_SUFFIXES.end()) {
     result = m_message_path.parent_path() / m_message_path.stem();
-    result += m_lang_suffixes.at(m_current_language);
+    result += LANG_SUFFIXES.at(m_current_language);
     result.replace_extension(".msg");
     if (cfexist(result)) {
       return result;

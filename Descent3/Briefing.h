@@ -65,8 +65,10 @@
 #ifndef __BRIEFING_H_
 #define __BRIEFING_H_
 
+#include <filesystem>
+
 #include "TelCom.h"
 
-bool ParseBriefing(const char *filename, tTelComInfo *tcs);
+bool ParseBriefing(const std::filesystem::path &filename, tTelComInfo *tcs);
 
 #endif

@@ -273,7 +273,7 @@ static int ReadFullLine(char **data, CFILE *ifile) {
 //	ParseBriefing
 //
 //	Parses the briefing file (calling the callbacks throughout), check return code
-int CBriefParse::ParseBriefing(const char *filename) {
+int CBriefParse::ParseBriefing(const std::filesystem::path & filename) {
   CFILE *ifile;
   bool voice_def_screen = false;
   char text_buf[8192], *text_ptr = nullptr;
