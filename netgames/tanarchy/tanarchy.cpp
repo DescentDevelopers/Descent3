@@ -137,7 +137,7 @@ void DLLFUNCCALL DLLGetGameInfo(tDLLOptions *options) {
   options->flags = DOF_MAXTEAMS | DOF_MINTEAMS;
   options->max_teams = 2;
   options->min_teams = 2;
-  strcpy(options->game_name, TXT_GAMENAME);
+  strcpy(options->game_name, "Team Anarchy");
   strcpy(options->requirements, "");
 }
 

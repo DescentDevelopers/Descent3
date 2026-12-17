@@ -162,7 +162,7 @@ void DetermineScore(int precord_num, int column_num, char *buffer, int buffer_si
 void DLLFUNCCALL DLLGetGameInfo(tDLLOptions *options) {
   options->flags = DOF_MAXTEAMS;
   options->max_teams = 1;
-  strcpy(options->game_name, TXT_COOP);
+  strcpy(options->game_name, "Coop");
   strcpy(options->requirements, "COOP");
 }
 
