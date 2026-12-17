@@ -1,6 +1,6 @@
 # Temporary overlay because mirrors.edge.kernel.org returns HTTP 404 for util-linux 2.42.4.
 # Remove overlays/libmount once the builtin-baseline in vcpkg.json includes
-# the fix from microsoft/vcpkg#55753.
+# the fix from microsoft/vcpkg#55753 (dd6a0d2cf144, libmount 2.42.4#1).
 string(REGEX MATCH "^([0-9]+\\.[0-9]+)" VERSION_SHORT "${VERSION}")
 
 vcpkg_download_distfile(ARCHIVE
