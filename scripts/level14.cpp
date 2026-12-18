@@ -1131,6 +1131,7 @@ int Path_indexes[NUM_PATH_NAMES];
 const char *Matcen_names[NUM_MATCEN_NAMES] = {"Emitter Rm Matcen2"};
 int Matcen_indexes[NUM_MATCEN_NAMES];
 
+// fixed: Complete the Beam Igniter objective in level 14
 #define NUM_GOAL_NAMES 14
 const char *Goal_names[NUM_GOAL_NAMES] = {"Find Three Bypass Connectors",
                                     "Find Equipment Room Key",
