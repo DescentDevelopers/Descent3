@@ -2033,6 +2033,7 @@ int Path_indexes[NUM_PATH_NAMES];
 const char **Matcen_names = nullptr;
 int *Matcen_indexes = nullptr;
 
+// fixed: Advance Guide-Bot objectives after the three switches in level 11
 #define NUM_GOAL_NAMES 8
 const char *Goal_names[NUM_GOAL_NAMES] = {"Destroy secondary forcefield generator",
                                     "Shoot switches to avoid forcefield",
