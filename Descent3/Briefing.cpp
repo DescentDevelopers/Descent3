@@ -593,7 +593,7 @@ void PBSetGlitch(float amount) {
 
 void PBAddVoice(char *filename, int flags,char *description) {}
 
-bool ParseBriefing(const char *filename, tTelComInfo *tcs) {
+bool ParseBriefing(const std::filesystem::path &filename, tTelComInfo *tcs) {
   if (!cfexist(filename)) {
     tcs->state = TCS_POWEROFF;
     return false;

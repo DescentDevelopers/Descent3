@@ -494,6 +494,7 @@
 
 #include <cstdlib>
 #include <cstring>
+#include <filesystem>
 
 #include "chrono_timer.h"
 #include "log.h"
@@ -643,23 +644,18 @@ void TelComMain(bool ingame, bool SelectShip) {
       // if we are in briefings, then show the briefing
       if (Current_level->flags & LVLFLAG_BRIEFING) {
         // determine the correct language of briefing to look at
-        char basefilename[_MAX_FNAME];
-        char briefingname[_MAX_FNAME];
-        char extension[_MAX_FNAME];
-        const char *tag[] = {"", "_GER", "_SPN", "_ITN", "_FRN"};
         bool ok_to_go = false;
+        std::filesystem::path briefname = std::filesystem::path(Current_level->briefname).stem();
+        std::filesystem::path extension = std::filesystem::path(Current_level->briefname).extension();
 
-        ddio_SplitPath(Current_level->briefname, nullptr, basefilename, extension);
+        briefname += D3::MsgBank::LANG_SUFFIXES.at(locdb->GetLanguage());
+        briefname.replace_extension(extension);
 
-        strcpy(briefingname, basefilename);
-        strcat(briefingname, tag[Localization_GetLanguage()]);
-        strcat(briefingname, extension);
-
-        if (!cfexist(briefingname)) {
+        if (!cfexist(briefname)) {
           // language version doesn't exist
-          strcpy(briefingname, Current_level->briefname);
+          briefname = Current_level->briefname;
 
-          if (cfexist(briefingname)) {
+          if (cfexist(briefname)) {
             ok_to_go = true;
           }
 
@@ -668,7 +664,7 @@ void TelComMain(bool ingame, bool SelectShip) {
         }
 
         if (ok_to_go) {
-          ParseBriefing(briefingname, &Telcom_system);
+          ParseBriefing(briefname, &Telcom_system);
 
           if (return_to_main_menu && (!((Game_mode & GM_MULTI) && Multi_bail_ui_menu))) {
             // return to main menu
