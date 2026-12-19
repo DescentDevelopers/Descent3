@@ -306,10 +306,12 @@ void SGSSnapshot(CFILE *fp);
 
 #define SAVE_HOTSPOT_ID 0x1000
 #define N_SAVE_SLOTS 8
+#define AUTOSAVE_SLOT N_SAVE_SLOTS // comes after the normal slots, only the load window shows it
+#define N_LOAD_SLOTS (N_SAVE_SLOTS + 1)
 #define GAMESAVE_WND_W 448
 #define GAMESAVE_WND_H 384
 #define GAMESAVE_SLOT_W 336
-#define GAMESAVE_SLOT_H 18
+#define GAMESAVE_SLOT_H 16
 #define GAMESAVE_SLOT_H2 22
 #define GAMESAVE_HELP_Y 2
 #define GAMESAVE_HELP_X 12
@@ -361,6 +363,31 @@ void QuickSaveGame() {
     }
     Quicksave_game_slot = -1;
     SaveGameDialog();
+  }
+}
+
+void AutoSaveGame() {
+  std::filesystem::path savegame_dir = cf_GetWritableBaseDirectory() / "savegame";
+  std::error_code ec;
+  std::filesystem::create_directories(savegame_dir, ec);
+
+  std::stringstream filename;
+  filename << "saveg" << std::setw(3) << std::setfill('0') << AUTOSAVE_SLOT;
+
+  char desc[GAMESAVE_DESCLEN + 1];
+  snprintf(desc, sizeof(desc), "%s", Level_info.name);
+
+  bool saved = false;
+  try {
+    saved = SaveGameState(savegame_dir / filename.str(), desc);
+  } catch (cfile_error *) {
+    // the disk is probably full, the game can go on without the save
+  }
+
+  if (saved) {
+    AddHUDMessage(TXT_QUICKSAVE);
+  } else {
+    LOG_WARNING << "Auto-save failed";
   }
 }
 
@@ -522,13 +549,13 @@ void __cdecl LoadGameDialogCB(newuiTiledWindow *wnd, void *data)
 
   cur_gadget = wnd->GetFocus();
 
-  for (id = SAVE_HOTSPOT_ID; id < (SAVE_HOTSPOT_ID + N_SAVE_SLOTS); id++) {
+  for (id = SAVE_HOTSPOT_ID; id < (SAVE_HOTSPOT_ID + N_LOAD_SLOTS); id++) {
     if (cur_gadget->GetID() == id) {
       break;
     }
   }
 
-  if (id < (SAVE_HOTSPOT_ID + N_SAVE_SLOTS) && id != cb_data->cur_slot) {
+  if (id < (SAVE_HOTSPOT_ID + N_LOAD_SLOTS) && id != cb_data->cur_slot) {
     // new bitmap to be displayed!
     char filename[PSFILENAME_LEN + 1];
     char desc[GAMESAVE_DESCLEN + 1];
@@ -572,7 +599,7 @@ bool LoadGameDialog() {
 
   std::filesystem::path pathname;
   char desc[GAMESAVE_DESCLEN + 1];
-  bool occupied_slot[N_SAVE_SLOTS], loadgames_avail = false;
+  bool occupied_slot[N_LOAD_SLOTS], loadgames_avail = false;
 
   if (Game_mode & GM_MULTI) {
     DoMessageBox(TXT_ERROR, TXT_CANT_LOAD_MULTI, MSGBOX_OK);
@@ -602,9 +629,10 @@ bool LoadGameDialog() {
   lgd_data.cur_slot = SAVE_HOTSPOT_ID;
   lgd_data.chunk.bm_array = nullptr;
 
-  for (i = 0; i < N_SAVE_SLOTS; i++) {
+  for (i = 0; i < N_LOAD_SLOTS; i++) {
     FILE *fp;
-    bool ingroup = (i == 0 || i == (N_SAVE_SLOTS - 1)) ? true : false;
+    bool ingroup = (i == 0 || i == (N_LOAD_SLOTS - 1)) ? true : false;
+    std::string prefix = (i == AUTOSAVE_SLOT) ? "Auto: " : "";
 
     std::stringstream filename;
     filename << "saveg" << std::setw(3) << std::setfill('0') << i;
@@ -626,7 +654,7 @@ bool LoadGameDialog() {
       }
 
       if (GetGameStateInfo(pathname, desc, pbm_handle)) {
-        sheet->AddHotspot(desc, GAMESAVE_SLOT_W, GAMESAVE_SLOT_H, SAVE_HOTSPOT_ID + i, ingroup);
+        sheet->AddHotspot((prefix + desc).c_str(), GAMESAVE_SLOT_W, GAMESAVE_SLOT_H, SAVE_HOTSPOT_ID + i, ingroup);
         occupied_slot[i] = true;
         loadgames_avail = true;
 
@@ -639,10 +667,11 @@ bool LoadGameDialog() {
           bm_FreeBitmap(bm_handle);
         }
       } else {
-        sheet->AddHotspot(TXT_ILLEGALSAVEGAME, GAMESAVE_SLOT_W, GAMESAVE_SLOT_H, SAVE_HOTSPOT_ID + i, ingroup);
+        sheet->AddHotspot((prefix + TXT_ILLEGALSAVEGAME).c_str(), GAMESAVE_SLOT_W, GAMESAVE_SLOT_H, SAVE_HOTSPOT_ID + i,
+                          ingroup);
       }
     } else {
-      sheet->AddHotspot(TXT_EMPTY, GAMESAVE_SLOT_W, GAMESAVE_SLOT_H, SAVE_HOTSPOT_ID + i, ingroup);
+      sheet->AddHotspot((prefix + TXT_EMPTY).c_str(), GAMESAVE_SLOT_W, GAMESAVE_SLOT_H, SAVE_HOTSPOT_ID + i, ingroup);
     }
   }
 
@@ -669,7 +698,7 @@ bool LoadGameDialog() {
     if (res == NEWUIRES_FORCEQUIT) {
       retval = false;
       break;
-    } else if (res >= SAVE_HOTSPOT_ID && res < (SAVE_HOTSPOT_ID + N_SAVE_SLOTS)) {
+    } else if (res >= SAVE_HOTSPOT_ID && res < (SAVE_HOTSPOT_ID + N_LOAD_SLOTS)) {
       int slot = res - SAVE_HOTSPOT_ID;
 
       if (occupied_slot[slot]) {

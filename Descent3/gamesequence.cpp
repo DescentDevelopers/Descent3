@@ -1095,6 +1095,7 @@ extern bool FirstGame;
 
 static bool Level_started = false;
 static int Level_warp_next = 0;
+static bool Autosave_pending = false;
 
 #ifdef E3_DEMO
 extern float E3_TIME_LIMIT;
@@ -1195,6 +1196,9 @@ bool GameSequencer() {
         }
       }
 
+      // only true after completing a level, not after a new game, a level warp or a restart
+      Autosave_pending = Last_game_state == GAMESTATE_LVLNEXT && !in_editor && !(Game_mode & GM_MULTI);
+
       SetGameState(GAMESTATE_LVLPLAYING);
       break;
 
@@ -1210,6 +1214,14 @@ bool GameSequencer() {
       } else {
         Descent->defer();
         GameFrame();
+
+        // games can't be saved during a cinematic, so this waits for the level intro to end
+        if (Autosave_pending && !Cinematic_inuse && Game_state == GAMESTATE_LVLPLAYING) {
+          Autosave_pending = false;
+          PauseGame();
+          AutoSaveGame();
+          ResumeGame();
+        }
       }
       break;
 
@@ -1574,6 +1586,7 @@ void StartLevel() {
   // Set flags
   Level_started = true;
   Multi_bail_ui_menu = false;
+  Autosave_pending = false;
 
   // Clear robot keys
   Global_keys = 0;
