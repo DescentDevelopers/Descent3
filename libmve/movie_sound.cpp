@@ -39,6 +39,8 @@ MovieSoundDevice::~MovieSoundDevice() {
 
 void MovieSoundDevice::FillBuffer(char *buffer, int len) const { SDL_PutAudioStreamData(this->stream, buffer, len); };
 
+void MovieSoundDevice::SetVolume(float volume) const { SDL_SetAudioStreamGain(this->stream, volume); }
+
 void MovieSoundDevice::Play() { SDL_ResumeAudioDevice(SDL_GetAudioStreamDevice(this->stream)); }
 
 void MovieSoundDevice::Stop() { SDL_PauseAudioDevice(SDL_GetAudioStreamDevice(this->stream)); }

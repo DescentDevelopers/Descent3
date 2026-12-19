@@ -75,8 +75,8 @@ void MVE_rmEndMovie(MVESTREAM *mve);
 
 void MVE_getVideoSpec(MVE_videoSpec *vSpec);
 
-// Initialize MVE sound. Set `enable` to false if sound should not be enabled.
-void MVE_sndInit(bool enable);
+// Initialize MVE sound. Set `enable` to false if sound should not be enabled. `volume` is from 0.0 to 1.0.
+void MVE_sndInit(bool enable, float volume);
 
 void MVE_ioCallbacks(mve_cb_Read io_read);
 void MVE_memCallbacks(mve_cb_Alloc mem_alloc, mve_cb_Free mem_free);

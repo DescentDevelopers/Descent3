@@ -139,6 +139,7 @@ static void timer_start() {
 #ifdef AUDIO
 static std::unique_ptr<D3::MovieSoundDevice> snd_ds;
 static int mve_audio_enabled = 1;
+static float mve_audio_volume = 1.0f;
 #else
 static int mve_audio_enabled = 0;
 #endif
@@ -185,6 +186,9 @@ static int create_audiobuf_handler(unsigned char major, unsigned char minor, uns
   }
 
   snd_ds = std::make_unique<D3::MovieSoundDevice>(sample_rate, sample_size, channels, is_compressed);
+  if (snd_ds->IsInitialized()) {
+    snd_ds->SetVolume(mve_audio_volume);
+  }
 #endif
 
   return 1;
@@ -470,8 +474,9 @@ void MVE_rmEndMovie(MVESTREAM *mve) {
 
 void MVE_rmHoldMovie() { timer_started = 0; }
 
-void MVE_sndInit(bool enable) {
+void MVE_sndInit(bool enable, float volume) {
 #ifdef AUDIO
+  mve_audio_volume = volume;
   if (enable) {
     mve_audio_enabled = 1;
   } else {
