@@ -77,6 +77,8 @@
  * $NoKeywords: $
  */
 
+#include <algorithm>
+
 #include "UIlib.h"
 #include "3d.h"
 #include "bitmap.h"
@@ -105,6 +107,7 @@ void ui_StartDraw(int left, int top, int right, int bottom) {
   m_UIDrawBottom = bottom;
   m_UIDrawAlpha = m_UICharAlpha = 255;
 
+  rend_Set2DScale(UI_scale);
   rend_StartFrame(m_UIDrawLeft, m_UIDrawTop, m_UIDrawRight, m_UIDrawBottom);
   grtext_SetParameters(0, 0, right - left + 1, bottom - top + 1);
 }
@@ -112,6 +115,7 @@ void ui_StartDraw(int left, int top, int right, int bottom) {
 void ui_EndDraw() {
   grtext_Flush();
   rend_EndFrame();
+  rend_Set2DScale(1.0f);
 }
 
 //	sets text clipping within the startdraw region
@@ -126,6 +130,13 @@ void ui_DrawLine(ddgr_color color, int x1, int y1, int x2, int y2) {
   if (color == TRANSPARENT_COLOR32)
     return;
 
+  // lines are always one pixel wide, so a scaled line has to be a rectangle
+  if (UI_scale > 1 && (x1 == x2 || y1 == y2)) {
+    ui_DrawRect(color, std::min(x1, x2), std::min(y1, y2), std::max(x1, x2) + (x1 == x2),
+                std::max(y1, y2) + (y1 == y2));
+    return;
+  }
+
   rend_SetFlatColor(color);
   rend_DrawLine(x1, y1, x2, y2);
 }
@@ -133,23 +144,20 @@ void ui_DrawLine(ddgr_color color, int x1, int y1, int x2, int y2) {
 void ui_DrawBox(ddgr_color color, int l, int t, int r, int b) {
   if (color == TRANSPARENT_COLOR32)
     return;
-  rend_SetFlatColor(color);
-  rend_DrawLine(l, t, r - 1, t);
-  rend_DrawLine(r - 1, t, r - 1, b - 1);
-  rend_DrawLine(l, b - 1, r - 1, b - 1);
-  rend_DrawLine(l, t, l, b - 1);
+  ui_DrawLine(color, l, t, r - 1, t);
+  ui_DrawLine(color, r - 1, t, r - 1, b - 1);
+  ui_DrawLine(color, l, b - 1, r - 1, b - 1);
+  ui_DrawLine(color, l, t, l, b - 1);
 }
 
 void ui_DrawLTBox(ddgr_color lt_col, ddgr_color rb_col, int l, int t, int r, int b) {
   if (lt_col != TRANSPARENT_COLOR32) {
-    rend_SetFlatColor(lt_col);
-    rend_DrawLine(l, t, r - 1, t);
-    rend_DrawLine(l, t, l, b - 1);
+    ui_DrawLine(lt_col, l, t, r - 1, t);
+    ui_DrawLine(lt_col, l, t, l, b - 1);
   }
   if (rb_col != TRANSPARENT_COLOR32) {
-    rend_SetFlatColor(rb_col);
-    rend_DrawLine(l, b - 1, r - 1, b - 1);
-    rend_DrawLine(r - 1, t + 1, r - 1, b - 1);
+    ui_DrawLine(rb_col, l, b - 1, r - 1, b - 1);
+    ui_DrawLine(rb_col, r - 1, t + 1, r - 1, b - 1);
   }
 }
 
@@ -215,7 +223,10 @@ void ui_DrawBitmap(UIBitmapItem *bi, int x, int y, uint8_t alpha) {
     rend_SetAlphaValue(alpha);
     rend_SetWrapType(WT_CLAMP);
 
+    // filtering would show lines between the window tiles when scaled
+    rend_SetFiltering(0);
     rend_DrawScaledBitmap(x, y, x + bmp_w, y + bmp_h, bi->get_bitmap(), 0, 0, u1, v1);
+    rend_SetFiltering(1);
   }
 }
 

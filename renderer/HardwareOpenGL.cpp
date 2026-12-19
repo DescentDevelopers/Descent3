@@ -1808,12 +1808,22 @@ void *rend_RetrieveDirectDrawObj(void **frontsurf, void **backsurf) {
   return nullptr;
 }
 
+static float OpenGL_2d_scale = 1.0f;
+
+void rend_Set2DScale(float scale) {
+  if (scale != OpenGL_2d_scale) {
+    OpenGL_2d_scale = scale;
+    g3_ForceTransformRefresh();
+  }
+}
+
 void rend_TransformSetToPassthru() {
   int width = gpu_state.screen_width;
   int height = gpu_state.screen_height;
 
   // TODO: Generalize
-  gRenderer->setTransform(glm::mat4x4{1}, glm::mat4x4{1}, glm::ortho<float>(0, width, height, 0, 0, 1));
+  gRenderer->setTransform(glm::mat4x4{1}, glm::mat4x4{1},
+                          glm::ortho<float>(0, width / OpenGL_2d_scale, height / OpenGL_2d_scale, 0, 0, 1));
 
   // Viewport
   dglViewport(0, 0, width, height);

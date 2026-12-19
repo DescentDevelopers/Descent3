@@ -847,7 +847,7 @@ void newuiMenu::Create() {
   m_activate_sheet_cb = nullptr;
   m_option_focus_cb = nullptr;
 
-  UIWindow::Create((Max_window_w - m_bkg->width()) / 2, (Max_window_h - m_bkg->height()) / 2, m_bkg->width(),
+  UIWindow::Create((UI_screen_width - m_bkg->width()) / 2, (UI_screen_height - m_bkg->height()) / 2, m_bkg->width(),
                    m_bkg->height());
   m_newoptionid = -1;
   m_cursheetidx = -1;
@@ -1082,7 +1082,7 @@ void newuiMessageBox::Create(const char *title, int type) {
   ASSERT(title);
   m_bkg = Newui_resources.Load(NEWUI_MSGBOX_FILE);
 
-  UIWindow::Create((Max_window_w - m_bkg->width()) / 2, (Max_window_h - m_bkg->height()) / 2, m_bkg->width(),
+  UIWindow::Create((UI_screen_width - m_bkg->width()) / 2, (UI_screen_height - m_bkg->height()) / 2, m_bkg->width(),
                    m_bkg->height());
 
   m_sheet.Create(this, title, NEWUIMENU_SMALL, NEWUI_MSGBOX_SHEET_X, NEWUI_MSGBOX_SHEET_Y);
