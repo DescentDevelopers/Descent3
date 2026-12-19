@@ -56,6 +56,12 @@ public:
   void FillBuffer(char *stream, int len) const;
 
   /**
+   * Sets the playback volume
+   * @param volume 0.0 (silence) to 1.0 (full volume)
+   */
+  void SetVolume(float volume) const;
+
+  /**
    * Get sample size
    * @return 2 (for 16 bit), 1 (for 8 bit)
    */

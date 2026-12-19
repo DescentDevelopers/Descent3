@@ -26,6 +26,7 @@
 #include "game.h"
 #include "gamefont.h"
 #include "grtext.h"
+#include "hlsoundlib.h"
 #include "log.h"
 #include "mem.h"
 #include "mvelib.h"
@@ -339,6 +340,8 @@ intptr_t mve_SequenceStart(const char *mvename, void *fhandle, oeApplication *ap
   Movie_bm_handle = -1;
   Movie_looping = looping;
 
+  mve_InitSound();
+
   // let the render know we will be copying bitmaps to framebuffer (or something)
   rend_SetFrameBufferCopyState(true);
 
@@ -436,7 +439,7 @@ void mve_ClearRect(int16_t x1, int16_t y1, int16_t x2, int16_t y2) {
 
 #ifndef NO_MOVIES
 bool mve_InitSound() {
-  MVE_sndInit(FindArg("-nosound") == 0);
+  MVE_sndInit(FindArg("-nosound") == 0, Sound_system.GetMasterVolume());
 
   return true;
 }
