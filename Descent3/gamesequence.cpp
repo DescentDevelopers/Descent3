@@ -1586,7 +1586,7 @@ void StartLevel() {
   // Set flags
   Level_started = true;
   Multi_bail_ui_menu = false;
-  Autosave_pending = false;
+  Autosave_pending = false; // a game loaded during the level intro isn't auto-saved
 
   // Clear robot keys
   Global_keys = 0;

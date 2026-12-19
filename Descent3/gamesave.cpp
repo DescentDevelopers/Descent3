@@ -377,11 +377,25 @@ void AutoSaveGame() {
   char desc[GAMESAVE_DESCLEN + 1];
   snprintf(desc, sizeof(desc), "%s", Level_info.name);
 
+  // written to a temporary file first, so a failed save doesn't destroy the previous one
+  std::filesystem::path pathname = savegame_dir / filename.str();
+  std::filesystem::path temp_pathname = pathname;
+  temp_pathname.replace_extension(".tmp");
+
   bool saved = false;
   try {
-    saved = SaveGameState(savegame_dir / filename.str(), desc);
-  } catch (cfile_error *) {
+    saved = SaveGameState(temp_pathname, desc);
+  } catch (cfile_error *error) {
     // the disk is probably full, the game can go on without the save
+    cfclose(error->file);
+  }
+
+  if (saved) {
+    std::filesystem::rename(temp_pathname, pathname, ec);
+    saved = !ec;
+  }
+  if (!saved) {
+    std::filesystem::remove(temp_pathname, ec);
   }
 
   if (saved) {
