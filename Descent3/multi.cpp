@@ -4561,6 +4561,16 @@ void MultiDoJoinDemoObjects(uint8_t *data) {
   }
 }
 
+// Starts the ambient sound of an object created after the level sounds were started
+static void MultiStartAmbientSound(object *obj) {
+  if (!IS_GENERIC(obj->type))
+    return;
+
+  int ambient_sound = Object_info[obj->id].sounds[GSI_AMBIENT];
+  if (ambient_sound != SOUND_NONE_INDEX)
+    Sound_system.Play3dSound(ambient_sound, SND_PRIORITY_LOWEST, obj);
+}
+
 // Server is telling us about objects in the game
 void MultiDoJoinObjects(uint8_t *data) {
   int count = 0;
@@ -4654,6 +4664,8 @@ void MultiDoJoinObjects(uint8_t *data) {
     if (type != OBJ_DOOR && (type == OBJ_CAMERA || type == OBJ_MARKER ||
                              Object_info[id].lighting_info.lighting_render_type != LRT_LIGHTMAPS)) {
       local_objnum = ObjCreate(type, id, roomnum, &pos, &orient);
+      if (local_objnum >= 0 && !obj_is_dummy)
+        MultiStartAmbientSound(&Objects[local_objnum]);
     } else {
 
       ASSERT(type == Objects[server_objnum].type);
@@ -5288,6 +5300,7 @@ void MultiDoObject(uint8_t *data) {
   if (announce) // Do effect to announce
   {
     Sound_system.Play3dSound(SOUND_WALL_FADE, obj);
+    MultiStartAmbientSound(obj);
     CreateRandomSparks(20, &obj->pos, obj->roomnum);
 
     MultiAnnounceEffect(obj, obj->size * 3, .7f);
@@ -5399,6 +5412,7 @@ void MultiSendObject(object *obj, uint8_t announce, uint8_t demo_record) {
   if (announce) // Do effect to announce
   {
     Sound_system.Play3dSound(SOUND_WALL_FADE, obj);
+    MultiStartAmbientSound(obj);
     CreateRandomSparks(20, &obj->pos, obj->roomnum);
 
     MultiAnnounceEffect(obj, obj->size * 3, .7f);
