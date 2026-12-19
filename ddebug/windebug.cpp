@@ -308,7 +308,7 @@ void dump_text_to_clipboard(char *text) { DumpTextToClipboard(text); }
 #pragma comment(lib, "DbgHelp.lib")
 long WINAPI RecordExceptionInfo(PEXCEPTION_POINTERS data) {
   static bool BeenHere = false;
-  if (BeenHere) // Going recursive! That must mean this routine crashed!
+  if (BeenHere) // a second crash would overwrite the first dump
     return EXCEPTION_CONTINUE_SEARCH;
   BeenHere = true;
 
@@ -332,14 +332,17 @@ long WINAPI RecordExceptionInfo(PEXCEPTION_POINTERS data) {
   exceptInfo.ExceptionPointers = data;
   exceptInfo.ClientPointers = TRUE;
 
-  if (MiniDumpWriteDump(GetCurrentProcess(), GetCurrentProcessId(), hDumpFile, MiniDumpNormal, &exceptInfo, nullptr, nullptr)) {
+  const BOOL dumpWritten =
+      MiniDumpWriteDump(GetCurrentProcess(), GetCurrentProcessId(), hDumpFile, MiniDumpNormal, &exceptInfo, nullptr, nullptr);
+  const DWORD dumpError = GetLastError();
+  CloseHandle(hDumpFile);
+
+  if (dumpWritten) {
     OutrageMessageBox("Crash dump file written to: %s\nYou can attach it to a bug report.", PATH_TO_CSTR(dumFilePath));
   } else {
-    OutrageMessageBox("Could not write crash dump file, error code: %x", GetLastError());
+    OutrageMessageBox("Could not write crash dump file, error code: %x", dumpError);
     exit(1);
   }
-
-  BeenHere = false;
 
   return Debug_break ? EXCEPTION_CONTINUE_SEARCH : EXCEPTION_EXECUTE_HANDLER;
 }
