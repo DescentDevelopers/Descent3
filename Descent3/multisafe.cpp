@@ -671,6 +671,7 @@
 #include "osiris_predefs.h"
 #include "viseffect.h"
 #include "levelgoal.h"
+#include "physics.h"
 
 /*
         The following functions have been added or modified by Matt and/or someone else other than Jason,
@@ -1878,6 +1879,7 @@ void msafe_CallFunction(uint8_t type, msafe_struct *mstruct) {
     if (objp) {
       if (mstruct->roomnum != -1) {
         ObjSetPos(objp, &mstruct->pos, mstruct->roomnum, &mstruct->orient, true);
+        phys_clear_shot_hit_point(objp);
         // When DON'T we want to send this to the clients??
         send_it = 1;
       }

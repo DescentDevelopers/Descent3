@@ -107,6 +107,10 @@ void do_walking_sim(object *obj);
 // change in velocity.
 void phys_apply_force(object *obj, vector *force_vec, int16_t weapon_index = -1);
 
+// The hit point of a shot is worked out when it's fired. A shot that is pushed, turned or moved is on a new path, so
+// that point is no longer used and the shot checks for walls as it flies.
+void phys_clear_shot_hit_point(object *obj);
+
 // Applies an instantaneous whack on an object, resulting in an instantaneous change in orientation.
 // TODO: does nothing
 void phys_apply_rot(object *obj, vector *force_vec);
