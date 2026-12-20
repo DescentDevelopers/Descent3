@@ -1056,7 +1056,9 @@ void do_physics_sim(object *obj) {
         to_fvi_pos = obj->ctype.laser_info.hit_wall_pnt - hit_info.hit_face_pnt[0];
       }
 
-      if (vm_Dot3Product(to_hit_pnt, to_fvi_pos) <= 0.0f) {
+      // Only the distance along the flight path counts. Rounding errors add up at high framerates and move the shot
+      // slightly off its line, so it can pass beside the hit point.
+      if (vm_Dot3Product(to_hit_pnt, movement_vec) >= 0.0f && vm_Dot3Product(to_fvi_pos, movement_vec) < 0.0f) {
         fate = hit_info.hit_type[0] = HIT_WALL;
 
         hit_info.hit_pnt = obj->ctype.laser_info.hit_pnt;
@@ -2582,6 +2584,11 @@ void phys_apply_force(object *obj, vector *force_vec, int16_t weapon_index) {
     // mprintf(0,"Force: Magnitude = %f   Scale = %1.3f\n",magnitude,scale);
   }
   //------------------------------
+
+  // The hit point of a shot is worked out when it's fired. A pushed shot is on a new path, so that point is no longer
+  // used and the shot checks for walls as it flies.
+  if (obj->type == OBJ_WEAPON)
+    obj->ctype.laser_info.hit_status = WPC_NOT_USED;
 
   // Add in acceleration due to force
   obj->mtype.phys_info.velocity += (*force_vec / obj->mtype.phys_info.mass);
