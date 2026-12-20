@@ -4179,7 +4179,9 @@ int do_fvi_terrain() {
 
   int new_x, new_y;
   int counter;
-  // The line of nodes below can be up to two nodes to the side of the real path
+  // The line of nodes below can be up to two nodes to the side of the real path, so the ground is checked two nodes
+  // beyond the radius
+  static_assert(CELLS_PER_COL_CELL >= 1, "The ground check needs two nodes beyond the radius");
   int delta_check = fvi_query_ptr->rad / TERRAIN_SIZE + CELLS_PER_COL_CELL + 1;
 
   // This is the only time we will check the terrain
