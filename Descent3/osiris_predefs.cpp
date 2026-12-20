@@ -1412,6 +1412,7 @@ void osipf_ObjectValue(int handle, char op, char var_handle, void *ptr, int inde
   case OBJV_V_POS:
     if (op == VF_SET) {
       ObjSetPos(obj, (vector *)ptr, obj->roomnum, nullptr, true);
+      phys_clear_shot_hit_point(obj);
       obj->flags |= OF_MOVED_THIS_FRAME;
       obj->flags &= ~OF_STOPPED_THIS_FRAME;
     } else if (op == VF_GET)
@@ -1434,9 +1435,10 @@ void osipf_ObjectValue(int handle, char op, char var_handle, void *ptr, int inde
       *(int *)ptr = obj->roomnum;
     break;
   case OBJV_V_VELOCITY:
-    if (op == VF_SET)
+    if (op == VF_SET) {
       obj->mtype.phys_info.velocity = *(vector *)ptr;
-    else if (op == VF_GET)
+      phys_clear_shot_hit_point(obj);
+    } else if (op == VF_GET)
       *(vector *)ptr = obj->mtype.phys_info.velocity;
     break;
   case OBJV_V_ROTVELOCITY:

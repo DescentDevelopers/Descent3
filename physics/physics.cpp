@@ -2543,6 +2543,11 @@ void do_vis_physics_sim(vis_effect *vis) {
   }
 }
 
+void phys_clear_shot_hit_point(object *obj) {
+  if (obj->type == OBJ_WEAPON)
+    obj->ctype.laser_info.hit_status = WPC_NOT_USED;
+}
+
 void phys_apply_force(object *obj, vector *force_vec, int16_t weapon_index) {
   if (obj->mtype.phys_info.mass == 0.0)
     return;
@@ -2585,10 +2590,7 @@ void phys_apply_force(object *obj, vector *force_vec, int16_t weapon_index) {
   }
   //------------------------------
 
-  // The hit point of a shot is worked out when it's fired. A pushed shot is on a new path, so that point is no longer
-  // used and the shot checks for walls as it flies.
-  if (obj->type == OBJ_WEAPON)
-    obj->ctype.laser_info.hit_status = WPC_NOT_USED;
+  phys_clear_shot_hit_point(obj);
 
   // Add in acceleration due to force
   obj->mtype.phys_info.velocity += (*force_vec / obj->mtype.phys_info.mass);
