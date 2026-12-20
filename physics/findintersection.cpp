@@ -3860,7 +3860,9 @@ inline void check_terrain_node(int cur_node, bool f_check_local_nodes, bool f_ch
                  fvi_query_ptr->rad >=
              fvi_query_ptr->p1->y()) &&
         !(Terrain_seg[cur_node].flags & TF_INVISIBLE) &&
-        !(fvi_query_ptr->flags & (FQ_IGNORE_WALLS | FQ_IGNORE_TERRAIN))) {
+        !(fvi_query_ptr->flags & (FQ_IGNORE_WALLS | FQ_IGNORE_TERRAIN)) &&
+        // The last column has no nodes to its right, so its faces would reach back across the whole map
+        cur_node % TERRAIN_WIDTH != TERRAIN_WIDTH - 1) {
 
       // check this node for ground collision
       for (i = 0; i < 2; i++) {
@@ -4177,7 +4179,9 @@ int do_fvi_terrain() {
 
   int new_x, new_y;
   int counter;
-  int delta_ter_check = fvi_query_ptr->rad / TERRAIN_SIZE + 1;
+  // The line of nodes below can be up to two nodes to the side of the real path, so the ground is checked two nodes
+  // beyond the radius
+  static_assert(CELLS_PER_COL_CELL >= 1, "The ground check needs two nodes beyond the radius");
   int delta_check = fvi_query_ptr->rad / TERRAIN_SIZE + CELLS_PER_COL_CELL + 1;
 
   // This is the only time we will check the terrain
@@ -4244,7 +4248,7 @@ int do_fvi_terrain() {
     goto check_big_objs;
 
   // check the end node
-  cur_node = y1 * TERRAIN_DEPTH + x2;
+  cur_node = y2 * TERRAIN_DEPTH + x2;
   check_terrain_node(cur_node, true, (fvi_terrain_visit_list[cur_node >> 3] & (0x01 << (cur_node % 8))) == 0);
 
   // Do a Breshenham line algorithm
@@ -4299,11 +4303,7 @@ int do_fvi_terrain() {
         cur_node = y * TERRAIN_DEPTH + new_x;
 
         if ((fvi_terrain_visit_list[cur_node >> 3] & (0x01 << (cur_node % 8))) == 0) {
-          if (counter < -delta_ter_check || counter > delta_ter_check) {
-            check_terrain_node(cur_node, false, false);
-          } else {
-            check_terrain_node(cur_node, false, true);
-          }
+          check_terrain_node(cur_node, false, true);
         }
       }
 
@@ -4341,11 +4341,7 @@ int do_fvi_terrain() {
         cur_node = new_y * TERRAIN_DEPTH + x;
 
         if ((fvi_terrain_visit_list[cur_node >> 3] & (0x01 << (cur_node % 8))) == 0) {
-          if (counter < -delta_ter_check || counter > delta_ter_check) {
-            check_terrain_node(cur_node, false, false);
-          } else {
-            check_terrain_node(cur_node, false, true);
-          }
+          check_terrain_node(cur_node, false, true);
         }
       }
 
