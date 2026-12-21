@@ -139,6 +139,11 @@ bool LoadGameDialog();
 void QuickSaveGame();
 
 /**
+ * Saves the game into the auto-save slot, without asking anything
+ */
+void AutoSaveGame();
+
+/**
  * Loads savegame as specified from LoadGameDialog
  * @return false on failure
  */
