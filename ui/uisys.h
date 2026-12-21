@@ -62,7 +62,9 @@ extern float UIFrameTime;
 
 //	user input structure
 extern tUIInput UI_input;
+// size of the screen in UI coordinates, the UI is drawn UI_scale times larger than this
 extern int UI_screen_width, UI_screen_height;
+extern int UI_scale;
 
 class oeApplication;
 

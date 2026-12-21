@@ -561,6 +561,9 @@ void rend_SetSoftwareParameters(float aspect, int width, int height, int pitch, 
 void rend_GetProjectionParameters(int *width, int *height);
 void rend_GetProjectionScreenParameters(int &screenLX, int &screenTY, int &screenW, int &screenH);
 
+// Sets the scale of everything drawn in screen coordinates, 1.0 is normal size
+void rend_Set2DScale(float scale);
+
 // Returns the aspect ratio of the physical screen
 float rend_GetAspectRatio();
 

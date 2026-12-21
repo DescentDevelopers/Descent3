@@ -166,6 +166,8 @@
  * $NoKeywords: $
  */
 
+#include <algorithm>
+
 #include "UIlib.h"
 #include "application.h"
 #include "bitmap.h"
@@ -191,6 +193,7 @@ tUIInput UI_input;
 //	user output structure
 tUIOutput UI_output;
 int UI_screen_width, UI_screen_height;
+int UI_scale = 1;
 float UI_aspect_x = 1.0f;
 float UI_aspect_y = 1.0f;
 //	application object
@@ -542,8 +545,10 @@ bool ui_HideCursor() {
 
 //	set user interface screen resolution
 void ui_SetScreenMode(int w, int h) {
-  UI_screen_width = w;
-  UI_screen_height = h;
+  // The UI is made for 640x480. Only whole steps are used, other sizes make the text uneven.
+  UI_scale = std::max(1, std::min(w / FIXED_SCREEN_WIDTH, h / FIXED_SCREEN_HEIGHT));
+  UI_screen_width = w / UI_scale;
+  UI_screen_height = h / UI_scale;
   UI_aspect_x = (float)w / (float)FIXED_SCREEN_WIDTH;
   UI_aspect_y = (float)h / (float)FIXED_SCREEN_HEIGHT;
   ddio_MouseReset();
