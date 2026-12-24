@@ -1281,14 +1281,17 @@ int DisplayLevelWarpDlg(int max_level) {
     mn3_handle = cf_OpenLibrary(std::filesystem::path("missions") / "d3.mn3");
   }
 
+  locdb->LoadBank("levelnames", "levelnames.msg");
   for (int i = 0; i < highest_allowed; i++) {
     std::stringstream ss;
     level_info info{};
 
     LoadLevelInfo(Current_mission.levels[i].filename, info);
-    ss << std::setw(2) << std::setfill('0') << i + 1 << ". " << info.name;
+    ss << std::setw(2) << std::setfill('0') << i + 1 << ". "
+      << *locdb->GetMsg("levelnames", info.name, true);
     level_listbox->AddItem(ss.str().c_str());
   }
+  locdb->FreeBank("levelnames");
 
   if (mn3_handle != -1) {
     cf_CloseLibrary(mn3_handle);
