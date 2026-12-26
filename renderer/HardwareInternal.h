@@ -19,6 +19,10 @@
 #ifndef __HARDWARE_INTERNAL_H__
 #define __HARDWARE_INTERNAL_H__
 
+#include <algorithm>
+#include <array>
+#include <cstddef>
+
 #define MAX_POINTS_IN_POLY 100
 
 // These structs are for drawing with vertex arrays
@@ -43,6 +47,15 @@ struct PosColorUV2Vertex {
   tex_array uv0;
   tex_array uv1;
 };
+
+template <typename Shader, typename VertexIter>
+std::size_t UploadSingleUVVertices(Shader &shader, VertexIter begin, VertexIter end) {
+  std::array<PosColorUV2Vertex, MAX_POINTS_IN_POLY> converted;
+  const auto converted_end = std::transform(begin, end, converted.begin(), [](const auto &vtx) {
+    return PosColorUV2Vertex{vtx.pos, vtx.color, vtx.uv, {}};
+  });
+  return shader.addVertexData(converted.begin(), converted_end);
+}
 
 void FreeTempPoint(g3Point *p);
 void InitFreePoints(void);

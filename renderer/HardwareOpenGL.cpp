@@ -123,10 +123,7 @@ struct Renderer {
   template <typename VertexIter, typename = std::enable_if_t<std::is_same_v<
                                      typename std::iterator_traits<VertexIter>::value_type, PosColorUVVertex>>>
   size_t addVertexData(VertexIter begin, VertexIter end, PosColorUVVertex_tag = {}) {
-    std::array<PosColorUV2Vertex, MAX_POINTS_IN_POLY> converted;
-    std::transform(begin, end, converted.begin(),
-                   [](auto const &vtx) { return PosColorUV2Vertex{vtx.pos, vtx.color, vtx.uv, {}}; });
-    return shader_.addVertexData(converted.cbegin(), converted.cend());
+    return UploadSingleUVVertices(shader_, begin, end);
   }
 
   void setFogEnabled(bool enabled) { shader_.setUniform1i("u_fog_enable", enabled); }
