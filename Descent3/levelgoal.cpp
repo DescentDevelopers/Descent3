@@ -157,7 +157,9 @@
 
 #include <cstdint>
 #include <cstring>
+#include <string>
 
+#include "Mission.h"
 #include "levelgoal.h"
 #include "log.h"
 #include "mem.h"
@@ -186,6 +188,11 @@ levelgoals Level_goals;
 // This is the load/save version of the level goals
 #define LEVEL_GOAL_VERSION 4
 
+const std::string lgoal::GOALNAME_SUFFIX = "_goalname";
+const std::string lgoal::GOALITEM_SUFFIX = "_goalitem";
+const std::string lgoal::GOALDESC_SUFFIX = "_goaldesc";
+const std::string lgoal::GOALCOMP_SUFFIX = "_goalcomp";
+
 void lgoal::GoalComplete(int handle, bool announce) {
   m_goal_completed = true;
 
@@ -199,7 +206,9 @@ void lgoal::GoalComplete(int handle, bool announce) {
     int y = Game_window_h / 4;
     //		AddPersistentHUDMessage(GOAL_MESSAGE_COLOR,HUD_MSG_PERSISTENT_CENTER,y,GOAL_MESSAGE_TIME,m_completion_message);
     char message[200];
-    snprintf(message, sizeof(message), "%s %s", TXT_COMPLETED_HUD, m_name);
+    auto loc_goal_name = locdb->GetMsg(std::filesystem::path(Current_level->filename).stem().u8string(),
+      std::string(m_name) + GOALNAME_SUFFIX, true);
+    snprintf(message, sizeof(message), "%s %s", TXT_COMPLETED_HUD, loc_goal_name->c_str());
     if (Demo_flags == DF_RECORDING) {
       DemoWritePersistantHUDMessage(GOAL_MESSAGE_COLOR, HUD_MSG_PERSISTENT_CENTER, GOAL_MESSAGE_TIME, GOAL_MESSAGE_TIME,
                                     HPF_FADEOUT + HPF_FREESPACE_DRAW, SOUND_GOAL_COMPLETE, message);
@@ -676,7 +685,7 @@ bool levelgoals::GoalSetDesc(int goal_index, const char *desc) {
   return m_goal[goal_index].SetDesc(desc);
 }
 
-bool levelgoals::GoalSetCompletionMessage(int goal_index, char *message) {
+bool levelgoals::GoalSetCompletionMessage(int goal_index, const char *message) {
   if (goal_index < 0 || goal_index >= m_num_goals)
     return false;
 

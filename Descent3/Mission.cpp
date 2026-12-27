@@ -1198,24 +1198,6 @@ void FreeMission() {
   Current_level = nullptr;
 }
 
-// Load the text (goal strings) for a level
-void LoadLevelText(const std::filesystem::path &level_filename) {
-  const auto levelname = level_filename.filename().u8string();
-  std::filesystem::path pathname = level_filename;
-  pathname.replace_extension(".str");
-  size_t n_strings = locdb->LoadBank(levelname, pathname);
-  if (n_strings > 0) {
-    int n_goals = Level_goals.GetNumGoals();
-    ASSERT(n_strings == (n_goals * 3));
-    for (int i = 0; i < n_goals; i++) {
-      Level_goals.GoalSetName(i, locdb->GetMsg(levelname, std::to_string(i * 3))->c_str());
-      Level_goals.GoalSetItemName(i, locdb->GetMsg(levelname, std::to_string(i * 3 + 1))->c_str());
-      Level_goals.GoalSetDesc(i, locdb->GetMsg(levelname, std::to_string(i * 3 + 2))->c_str());
-    }
-    locdb->FreeBank(levelname);
-  }
-}
-
 /*	loads a level and sets it as current level in mission
  */
 bool LoadMissionLevel(int level) {
@@ -1244,8 +1226,6 @@ bool LoadMissionLevel(int level) {
     ShowProgressScreen(str, NULL, true);
     Sleep(2000);
   } */
-
-  LoadLevelText(Current_mission.levels[level - 1].filename);
 
   return true;
 }
@@ -1737,13 +1717,12 @@ bool IsMissionMultiPlayable(const std::filesystem::path &mission) {
 int Mission_voice_hog_handle = 0;
 
 bool mn3_Open(const std::filesystem::path &mn3file) {
-  int mn3_handle;
   // concatenate the mn3 extension if it isn't there.
   std::filesystem::path tempMn3File = mn3file;
   tempMn3File.replace_extension(".mn3");
 
   // open MN3 HOG.
-  mn3_handle = cf_OpenLibrary(mn3file);
+  int mn3_handle = cf_OpenLibrary(tempMn3File);
   if (mn3_handle == 0) {
     return false;
   } else {
