@@ -50,6 +50,7 @@ size_t LocDB::LoadBank(const std::string &name, const std::filesystem::path &mes
     m_total_count += count;
     m_banks.insert_or_assign(name, std::move(bank));
   }
+  LOG_INFO.printf("Loaded %zu messages to %s from ", count, name.c_str()) << message_file;
 
   return count;
 }
@@ -59,6 +60,7 @@ void LocDB::FreeBank(const std::string &name) {
     m_total_count -= m_banks.at(name)->GetCount();
   }
   m_banks.erase(name);
+  LOG_INFO << "Unloaded messages from " << name;
 }
 
 std::string LocDB::GetLanguage(){
