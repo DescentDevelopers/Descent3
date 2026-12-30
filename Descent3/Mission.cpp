@@ -1081,9 +1081,13 @@ bool LoadMission(const std::filesystem::path& mssn) {
         if (curlvlnum == 0) {
           strcpy(errtext, TXT_MSN_LVLCOMMAND);
           goto msnfile_error;
-        } else {
-          if (!(msn->levels[curlvlnum - 1].filename = mem_strdup(operand)))
-            goto fatal_error;
+        }
+        // lowercase filename to sync with modulename in OSIRIS
+        for (int i = 0; operand[i]; i++) {
+          operand[i] = static_cast<char>(tolower(operand[i]));
+        }
+        if (!(msn->levels[curlvlnum - 1].filename = mem_strdup(operand))) {
+          goto fatal_error;
         }
       } else if (!stricmp(command, "SECRET")) {
         if (curlvlnum == 0) {
