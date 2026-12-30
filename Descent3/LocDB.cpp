@@ -80,14 +80,18 @@ size_t LocDB::SetLanguage(const std::string &language) {
   return m_total_count;
 }
 
-std::shared_ptr<std::string> LocDB::GetMsg(const std::string &bank_name, const std::string &id) {
+std::shared_ptr<std::string> LocDB::GetMsg(const std::string &bank_name, const std::string &id,
+    bool return_id_on_failure) {
   if (m_banks.find(bank_name) == m_banks.end()) {
     LOG_WARNING << "Bank " << bank_name << " not found";
-    return MessageBank::MISSING_BANK;
+    return return_id_on_failure ? std::make_shared<std::string>(id): MessageBank::MISSING_BANK;
   }
   std::shared_ptr<std::string> result = m_banks.at(bank_name)->GetMessage(id);
   if (result == MessageBank::MISSING_STRING) {
     LOG_WARNING << "Message " << bank_name << ":" << id << " not found";
+    if (return_id_on_failure) {
+      return std::make_shared<std::string>(id);
+    }
   }
   return result;
 }
