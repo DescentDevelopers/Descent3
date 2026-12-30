@@ -49,3 +49,37 @@ SelfDestruct=GUIDEBOT: "Alle sind sicher rausgekommen.  Gelangen Sie zum Ausgang
 
 
 
+// Goals
+
+Keep Reactor 1 Alive_goalname=Reaktor 1 in Betrieb halten
+Keep Reactor 1 Alive_goalitem=Reaktor 1
+Keep Reactor 1 Alive_goaldesc=
+Keep Reactor 1 Alive_goalcomp=
+Keep Reactor 2 Alive_goalname=Reaktor 2 in Betrieb halten 
+Keep Reactor 2 Alive_goalitem=Reaktor 2
+Keep Reactor 2 Alive_goaldesc=
+Keep Reactor 2 Alive_goalcomp=
+Keep Reactor 3 Alive_goalname=Reaktor 3 in Betrieb halten 
+Keep Reactor 3 Alive_goalitem=Reaktor 3
+Keep Reactor 3 Alive_goaldesc=
+Keep Reactor 3 Alive_goalcomp=
+Keep Reactor 4 Alive_goalname=Reaktor 4 in Betrieb halten 
+Keep Reactor 4 Alive_goalitem=Reaktor 4
+Keep Reactor 4 Alive_goaldesc=
+Keep Reactor 4 Alive_goalcomp=
+Keep Reactor 5 Alive_goalname=Reaktor 5 in Betrieb halten 
+Keep Reactor 5 Alive_goalitem=Reaktor 5
+Keep Reactor 5 Alive_goaldesc=
+Keep Reactor 5 Alive_goalcomp=
+Defend Red Acropolis and Escape_goalname=Die Rote Akropolis verteidigen und flüchten
+Defend Red Acropolis and Escape_goalitem=Rote Akropolis
+Defend Red Acropolis and Escape_goaldesc=Aktivieren und verteidigen Sie das Energienetz der Roten Akropolis  
+Defend Red Acropolis and Escape_goalcomp=
+Keep 3 of the 5 reactors alive_goalname=3 der 5 Reaktoren in Betrieb halten 
+Keep 3 of the 5 reactors alive_goalitem=Rote Akropolis Energienetz
+Keep 3 of the 5 reactors alive_goaldesc=Erhalten Sie mindestens 3 der 5 Reaktoren in Betrieb, um die Flucht des Personals zu ermöglichen.
+Keep 3 of the 5 reactors alive_goalcomp=
+Escape from Red Acropolis_goalname=Aus der Roten Akropolis flüchten
+Escape from Red Acropolis_goalitem=Notausgang
+Escape from Red Acropolis_goaldesc=Flüchten Sie, bevor sich die Selbstzerstörung aktiviert.
+Escape from Red Acropolis_goalcomp=

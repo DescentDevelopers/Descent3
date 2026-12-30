@@ -32,3 +32,37 @@ Virus1Collected=Sie haben einen Virus!
 Virus2Collected=Grossartige Arbeit!  Sie haben beide Virusproben eingesammelt.
 VirusDescription=GUIDEBOT: "Sammeln Sie beide Proben ein, und verlassen Sie schnellstens diese Einrichtung!"
 
+// Goals
+
+Disable surface defenses_goalname=Die Oberflächenverteidigung deaktivieren
+Disable surface defenses_goalitem=Kontrollzentrum
+Disable surface defenses_goaldesc=Aktivieren Sie den primären Steuerungskern und zerstören Sie ihn, um alle Oberflächenverteidigungssysteme zu deaktivieren
+Disable surface defenses_goalcomp=
+Enable descending accelerator_goalname=Abwärtsführenden Beschleuniger aktivieren
+Enable descending accelerator_goalitem=Eingang zum magnetischen Beschleuniger
+Enable descending accelerator_goaldesc=Aktivieren Sie die Beschleunigersteuerung, um Zugang zum geheimen Forschungsbunker zu erhalten
+Enable descending accelerator_goalcomp=
+Get security key_goalname=Den Sicherheitsschlüssel beschaffen
+Get security key_goalitem=Sicherheitsschlüssel
+Get security key_goaldesc=Nehmen Sie den Sicherheitsschlüssel mit
+Get security key_goalcomp=
+Disable containment forcefields_goalname=Eindämmungskraftfelder deaktivieren
+Disable containment forcefields_goalitem=Kraftfeld-Kontrollschalter
+Disable containment forcefields_goaldesc=Deaktivieren Sie die Virus-Eindämmungskraftfelder 
+Disable containment forcefields_goalcomp=
+Get both virus samples_goalname=Beide Virusproben mitnehmen
+Get both virus samples_goalitem=Virusproben
+Get both virus samples_goaldesc=Nehmen Sie beide Virusproben mit
+Get both virus samples_goalcomp=
+Steal the Virus Samples_goalname=Die Virusproben stehlen
+Steal the Virus Samples_goalitem=Virusproben
+Steal the Virus Samples_goaldesc=Dringen Sie in das verborgene Forschungszentrum ein und stehlen Sie die dort gelagerten Virusproben
+Steal the Virus Samples_goalcomp=
+Return to the Surface_goalname=An die Oberfläche zurückkehren 
+Return to the Surface_goalitem=Aufwärtsführender Fahrstuhl 
+Return to the Surface_goaldesc=Benutzen Sie den aufwärtsführenden Fahrstuhl, um an die Oberfläche zu gelangen. 
+Return to the Surface_goalcomp=
+Activate the Ascending Elevator_goalname=Den Fahrstuhl aktivieren 
+Activate the Ascending Elevator_goalitem=Fahrstuhlsteuerung 
+Activate the Ascending Elevator_goaldesc=Schalten Sie den aufwärtsführenden Fahrstuhl ein. 
+Activate the Ascending Elevator_goalcomp=

@@ -99,3 +99,9 @@ WeaponsEnabled=Ora sono state attivate le tue armi. Ce ne sono una primaria e un
 
 Welcome=Benvenuto alla lezione d'addestramento di Descent 3.
 
+// Goals
+
+Locate the Camera Monitor_goalname=Locate the Camera Monitor
+Locate the Camera Monitor_goalitem=Camera Monitor
+Locate the Camera Monitor_goaldesc=Find and pickup the Camera Monitor
+Locate the Camera Monitor_goalcomp=

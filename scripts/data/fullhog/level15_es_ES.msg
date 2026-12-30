@@ -43,3 +43,25 @@ TNTDispenserRight=ROBOGUÍA: "Produciendo explosivo para minería de rendimiento a
 TNTElevatorActivated=ROBOGUÍA: "Ascensor activado."
 TNTRockWall=ROBOGUÍA: "Tus armas no pueden derribar esos obstáculos."
 TNTRockwalldestroyed=ROBOGUÍA: "Se ha abierto una entrada."
+// Goals
+
+Locate Dravis' secret stronghold_goalname=Localiza el escondite secreto de Dravis
+Locate Dravis' secret stronghold_goalitem=Escondite de Dravis
+Locate Dravis' secret stronghold_goaldesc=Dravis se ha escondido en las ruinas de la mina de hierro y níquel PTMC MN0101. Para localizar su escondite tendrás que encontrar antes una forma de entrar en la mina.
+Locate Dravis' secret stronghold_goalcomp=
+Locate the Inner Stronghold Passkey_goalname=Localiza la llave de acceso al escondite interior
+Locate the Inner Stronghold Passkey_goalitem=Sala del rompecabezas de lava
+Locate the Inner Stronghold Passkey_goaldesc=Tienes que encontrar la llave de acceso al escondite interior para abrir la puerta que lleva a Dravis.
+Locate the Inner Stronghold Passkey_goalcomp=
+Find the reactor's replacement fuse_goalname=Encuentra el reactor para activar los centros de energía.
+Find the reactor's replacement fuse_goalitem=Núcleo del reactor
+Find the reactor's replacement fuse_goaldesc=Para activar los centros de energía primero tendrás que encontrar el fusible de reemplazo.
+Find the reactor's replacement fuse_goalcomp=
+Repair the Reactor_goalname=Repara los centros de energía
+Repair the Reactor_goalitem=Núcleo del reactor
+Repair the Reactor_goaldesc=Para usar los centros de energía tienes que repararlos primero.
+Repair the Reactor_goalcomp=
+Locate the Back-up Reactor_goalname=Encuentra el fusible de repuesto del reactor
+Locate the Back-up Reactor_goalitem=Fusible de repuesto
+Locate the Back-up Reactor_goaldesc=Para reaparar el reactor tienes que encontrar primero el fusible de repuesto.
+Locate the Back-up Reactor_goalcomp=

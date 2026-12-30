@@ -105,3 +105,33 @@ YoucantUseKeyHere=
 
 [E4]Vérifiez le mapping des touches pour le clavier francais. Les touches ne sont vraisemblablement pas les même.
 
+// Goals
+
+Find the crashed CED ship_goalname=Trouver le vaisseau écrasé de la CDT 
+Find the crashed CED ship_goalitem=repaire du Homunculus 
+Find the crashed CED ship_goaldesc=Parcourez les cavernes souterraines des Nomades à la recherche du vaisseau écrasé de la CDT.
+Find the crashed CED ship_goalcomp=
+Find the Collectors' Icon_goalname=Trouver l'Icône des Collecteurs
+Find the Collectors' Icon_goalitem=Icône des Collecteurs
+Find the Collectors' Icon_goaldesc=Les Nomades contrôlent l'accès à leurs cavernes grâce aux gardiens des icônes.
+Find the Collectors' Icon_goalcomp=
+Find the Builders' Icon_goalname=Trouver l'Icône des Constructeurs
+Find the Builders' Icon_goalitem=Icône des Constructeurs
+Find the Builders' Icon_goaldesc=Les Nomades contrôlent l'accès à leurs cavernes grâce aux gardiens des icônes.
+Find the Builders' Icon_goalcomp=
+Use the icons_goalname=Utiliser les icônes
+Use the icons_goalitem=L'antichambre du Prêtre
+Use the icons_goaldesc=Utilisez les icônes de votre inventaire pour accéder aux labyrinthes les plus profonds des cavernes des Nomades.
+Use the icons_goalcomp=
+Find the Priest's Icon_goalname=Trouver l'icône du prêtre
+Find the Priest's Icon_goalitem=Icône du Prêtre
+Find the Priest's Icon_goaldesc=Vous aurez besoin d'une icône pour accéder au sanctuaire du prêtre.
+Find the Priest's Icon_goalcomp=
+Use the Priest's Icon_goalname=Utiliser l'icône du prêtre
+Use the Priest's Icon_goalitem=Sanctuaire du prêtre
+Use the Priest's Icon_goaldesc=Utilisez l'icône du prêtre pour accéder au sanctuaire du prêtre.
+Use the Priest's Icon_goalcomp=
+Enter the Nomad Caverns_goalname=Entrer dans les cavernes
+Enter the Nomad Caverns_goalitem=Plate-forme de sauvetage
+Enter the Nomad Caverns_goaldesc=Patrouillez le périmètre et entrez dans les cavernes des Nomades.
+Enter the Nomad Caverns_goalcomp=

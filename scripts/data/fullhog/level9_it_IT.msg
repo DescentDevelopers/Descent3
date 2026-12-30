@@ -89,3 +89,33 @@ Transmitter=Ricezione trasmissione criptata in arrivo...
 
 TransmitterHave=ROBOT-GUIDA: "Per ricevere una trasmissione video dalla nave cargo, utilizza il trasmettitore segreto!"
 
+// Goals
+
+Escort the Covert Cargo Ship_goalname=Scorta la nave da carico camuffata
+Escort the Covert Cargo Ship_goalitem=Nave da carico camuffata
+Escort the Covert Cargo Ship_goaldesc=Proteggi la nave da carico camuffata mentre raccoglie componenti per una nuova nave da combattimento
+Escort the Covert Cargo Ship_goalcomp=
+Collect Seismic Disruptors_goalname=Raccogli i disruttori sismici
+Collect Seismic Disruptors_goalitem=Centro di controllo
+Collect Seismic Disruptors_goaldesc=Trova e raccogli i quattro disruttori sismici
+Collect Seismic Disruptors_goalcomp=
+Disrupt Storage Seismic Stabilizer_goalname=Sabota lo stabilizzatore sismico del magazzino
+Disrupt Storage Seismic Stabilizer_goalitem=Stabilizzatore sismico del magazzino
+Disrupt Storage Seismic Stabilizer_goaldesc=Sabota lo stabilizzatore sismico delle installazioni di magazzinaggio
+Disrupt Storage Seismic Stabilizer_goalcomp=
+Disrupt Factory Seismic Stabilizer_goalname=Sabota lo stabilizzatore sismico della fabbrica
+Disrupt Factory Seismic Stabilizer_goalitem=Stabilizzatore sismico della fabbrica
+Disrupt Factory Seismic Stabilizer_goaldesc=Sabota lo stabilizzatore sismico principale della fabbrica
+Disrupt Factory Seismic Stabilizer_goalcomp=
+Disrupt Assembly Seismic Stabilizer_goalname=Sabota lo stabilizzatore sismico della catena di montaggio
+Disrupt Assembly Seismic Stabilizer_goalitem=Stabilizzatore sismico della catena di montaggio
+Disrupt Assembly Seismic Stabilizer_goaldesc=Sabota lo stabilizzatore sismico dello stabilimento di montaggio
+Disrupt Assembly Seismic Stabilizer_goalcomp=
+Disrupt Control Seismic Stabilizer_goalname=Sabota lo stabilizzatore sismico di controllo
+Disrupt Control Seismic Stabilizer_goalitem=Stabilizzatore sismico di controllo
+Disrupt Control Seismic Stabilizer_goaldesc=Sabota lo stabilizzatore sismico del centro di controllo
+Disrupt Control Seismic Stabilizer_goalcomp=
+Disrupt All Four Seismic Stabilizers_goalname=Sabota i quattro stabilizzatore sismici
+Disrupt All Four Seismic Stabilizers_goalitem=Stabilizzatori sismici
+Disrupt All Four Seismic Stabilizers_goaldesc=Sabota gli stabilizzatori per creare una diversione e distrarre l'attenzione dalla nave da carico camuffato
+Disrupt All Four Seismic Stabilizers_goalcomp=

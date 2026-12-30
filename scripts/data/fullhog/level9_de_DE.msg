@@ -42,3 +42,33 @@ Testing2=Schutzschildlevel: %f
 Transmitter=Empfange verschlüsselte Übertragung ...
 TransmitterHave=GUIDEBOT: "Um eine Bildübertragung des Frachtschiffs zu erhalten, müssen Sie Ihren Geheimsender verwenden!"
 
+// Goals
+
+Escort the Covert Cargo Ship_goalname=Das Frachtschiff eskortieren
+Escort the Covert Cargo Ship_goalitem=Frachtschiff
+Escort the Covert Cargo Ship_goaldesc=Beschützen Sie das Frachtschiff während es Komponenten für ein neues Kampfschiff sammelt
+Escort the Covert Cargo Ship_goalcomp=
+Collect Seismic Disruptors_goalname=Seismische Unterbrecher sammeln
+Collect Seismic Disruptors_goalitem=Kontrollzentrum
+Collect Seismic Disruptors_goaldesc=Finden und sammeln Sie alle vier seismischen Unterbrecher ein.
+Collect Seismic Disruptors_goalcomp=
+Disrupt Storage Seismic Stabilizer_goalname=Seismischen Stabilisator des Lagerzentrums unterbrechen
+Disrupt Storage Seismic Stabilizer_goalitem=Seismischer Stabilisator des Lagerzentrums
+Disrupt Storage Seismic Stabilizer_goaldesc=Unterbrechen Sie den seismischen Stabilisator des Lagerzentrums
+Disrupt Storage Seismic Stabilizer_goalcomp=
+Disrupt Factory Seismic Stabilizer_goalname=Den seismischen Stabilisator der Fabrik unterbrechen
+Disrupt Factory Seismic Stabilizer_goalitem=Seismischer Stabilisator der Fabrik
+Disrupt Factory Seismic Stabilizer_goaldesc=Unterbrechen Sie den seismischen Stabilisator der Fabrik
+Disrupt Factory Seismic Stabilizer_goalcomp=
+Disrupt Assembly Seismic Stabilizer_goalname=Den seismischen Stabilisator des Montagezentrums unterbrechen
+Disrupt Assembly Seismic Stabilizer_goalitem=Seismischer Stabilisator des Montagezentrums
+Disrupt Assembly Seismic Stabilizer_goaldesc=Unterbrechen Sie den seismischen Stabilisator des Montagezentrums
+Disrupt Assembly Seismic Stabilizer_goalcomp=
+Disrupt Control Seismic Stabilizer_goalname=Den seismischen Stabilisator des Kontrollzentrums unterbrechen
+Disrupt Control Seismic Stabilizer_goalitem=Seismischer Stabilisator des Kontrollzentrums
+Disrupt Control Seismic Stabilizer_goaldesc=Unterbrechen Sie den seismischen Stabilisator des Kontrollzentrums
+Disrupt Control Seismic Stabilizer_goalcomp=
+Disrupt All Four Seismic Stabilizers_goalname=Alle vier seismischen Stabilisatoren unterbrechen
+Disrupt All Four Seismic Stabilizers_goalitem=Seismische Stabilisatoren
+Disrupt All Four Seismic Stabilizers_goaldesc=Unterbrechen Sie die Stabilisatoren, um die Aufmerksamkeit vom Frachtschiff abzulenken
+Disrupt All Four Seismic Stabilizers_goalcomp=

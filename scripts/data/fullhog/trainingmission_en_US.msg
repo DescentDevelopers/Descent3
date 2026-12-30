@@ -48,3 +48,9 @@ Repeat=Let's repeat the exercise we just did.
 UseCameraMonitor=Excellent.  You now have the Camera Monitor.  Press the Use Inventory key to activate it!
 WeaponsEnabled=Now your weapons have been enabled. There is a primary and a secondary.
 Welcome=Welcome to the Descent 3 Training session.
+// Goals
+
+Locate the Camera Monitor_goalname=Locate the Camera Monitor
+Locate the Camera Monitor_goalitem=Camera Monitor
+Locate the Camera Monitor_goaldesc=Find and pickup the Camera Monitor
+Locate the Camera Monitor_goalcomp=

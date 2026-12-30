@@ -99,3 +99,33 @@ XsecsOntheClock=ROBOT-GUIDA: "%.0 secondi esatti!"
 
 YoucantUseKeyHere=
 
+// Goals
+
+Find the crashed CED ship_goalname=Trova la nave del CDT naufragata 
+Find the crashed CED ship_goalitem=Tana dell'Homunculus
+Find the crashed CED ship_goaldesc=Naviga nelle caverne sotterranee dei nomadi e trova la nave naufragata del CDT che hanno nascosto all'interno
+Find the crashed CED ship_goalcomp=
+Find the Collectors' Icon_goalname=Trova l'icona dei Raccoglitori
+Find the Collectors' Icon_goalitem=Icona dei raccoglitori
+Find the Collectors' Icon_goaldesc=I nomadi controllano l'accesso alle caverne mediante i custodi delle icone
+Find the Collectors' Icon_goalcomp=
+Find the Builders' Icon_goalname=Trova l'icona dei Costruttori
+Find the Builders' Icon_goalitem=Icona dei Costruttori
+Find the Builders' Icon_goaldesc=I nomadi controllano l'accesso alle caverne mediante i custodi delle icone
+Find the Builders' Icon_goalcomp=
+Use the icons_goalname=Usa le icone
+Use the icons_goalitem=Atrio del sacerdote
+Use the icons_goaldesc=Utilizza le icone che hai nell'inventario per accedere alle parti più profonde delle caverne dei nomadi
+Use the icons_goalcomp=
+Find the Priest's Icon_goalname=Trova l'icona del sacerdote
+Find the Priest's Icon_goalitem=Icona del sacerdote
+Find the Priest's Icon_goaldesc=Occorre un'icona per accedere al santuario del sacerdote
+Find the Priest's Icon_goalcomp=
+Use the Priest's Icon_goalname=Utilizza l'icona del sacerdote
+Use the Priest's Icon_goalitem=Santuario del sacerdote
+Use the Priest's Icon_goaldesc=Utilizza l'icona del sacerdote che hai nell'inventario per accedere al santuario del sacerdote
+Use the Priest's Icon_goalcomp=
+Enter the Nomad Caverns_goalname=Entra nelle caverne dei nomadi
+Enter the Nomad Caverns_goalitem=Piattaforma di salvataggio
+Enter the Nomad Caverns_goaldesc=Perlustra il terreno ed entra nelle caverne dei nomadi.
+Enter the Nomad Caverns_goalcomp=

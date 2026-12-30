@@ -51,3 +51,25 @@ ShipInfo1=Ship Event Log Downloaded... (SHIFT - F8)
 ShipInfo2=10:59.04.04.3750: "This is an emergency voice log of Aft Master Engineer Kalmer. After attaching replacement parts with new shipment order 47632-09. Matcen was committed.  It is producing infected Stormers! No way to overide!!! Evacuating repair crew."
 SpyPlead=HUNTER DRONE: "Please -- I won't do anything if you don't shoot me -  I'm not like the others!"
 StormtroopersCine=Get these guys...| Before they get you!
+// Goals
+
+Destroy StormTrooper Leader_goalname=Destroy StormTrooper Leader
+Destroy StormTrooper Leader_goalitem=StormTrooper Leader
+Destroy StormTrooper Leader_goaldesc=Find and destroy the leader of the Storm Troopers.
+Destroy StormTrooper Leader_goalcomp=
+Disable Aft Matcen_goalname=Disable Aft Matcen
+Disable Aft Matcen_goalitem=Aft Matcen
+Disable Aft Matcen_goaldesc=Disable the Aft matcen by triggering the control switch.
+Disable Aft Matcen_goalcomp=
+Shut down Engine Core_goalname=Shut down Engine Core
+Shut down Engine Core_goalitem=Engine Surge Chamber
+Shut down Engine Core_goaldesc=Fly through Engine Surge Chamber into Engine Core and  Shut down Reactor
+Shut down Engine Core_goalcomp=
+Eliminate Remaining StormTroopers_goalname=Eliminate Remaining StormTroopers
+Eliminate Remaining StormTroopers_goalitem=StormTrooper
+Eliminate Remaining StormTroopers_goaldesc=Eliminate as many infected StormTroopers as possible.  Use the ship's Recon Interface to monitor your progress.
+Eliminate Remaining StormTroopers_goalcomp=
+Reduce Infected Robot Threat_goalname=Reduce Infected Robot Threat
+Reduce Infected Robot Threat_goalitem=Infected Robots
+Reduce Infected Robot Threat_goaldesc=Reduce the threat posed by the infected robots by destroying the StormTrooper leader and as many infected StormTroopers as possible.
+Reduce Infected Robot Threat_goalcomp=

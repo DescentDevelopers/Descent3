@@ -48,3 +48,9 @@ Repeat=Lassen Sie uns die vorhergehende Übung noch einmal wiederholen.
 UseCameraMonitor=Gut!  Sie haben jetzt den Kameramonitor.  Um ihn zu aktivieren, drücken Sie die Taste: Gegenstand benutzen
 WeaponsEnabled=Ihre Waffen wurden aktiviert. Es gibt Primär- und Sekundärwaffen.
 Welcome=Willkommen zum Descent 3 - Grundlagentraining.
+// Goals
+
+Locate the Camera Monitor_goalname=Den Kameramonitor finden
+Locate the Camera Monitor_goalitem=Kameramonitor
+Locate the Camera Monitor_goaldesc=Finden Sie den Kameramonitor und nehmen Sie ihn auf.
+Locate the Camera Monitor_goalcomp=

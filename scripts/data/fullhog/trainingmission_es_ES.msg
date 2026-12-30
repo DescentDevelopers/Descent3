@@ -48,3 +48,9 @@ Repeat=Vamos a repetir este ejercicio.
 UseCameraMonitor=Excelente. Ahora tienes el monitor de camara. Pulsa la tecla de Usar Inventario para activarlo.
 WeaponsEnabled=Ahora tienes activadas las armas. Una es la principal y la otra la secundaria.
 Welcome=Bienvenido al programa de entrenamiento de Descent 3.
+// Goals
+
+Locate the Camera Monitor_goalname=Buscar el monitor de la cámara
+Locate the Camera Monitor_goalitem=Monitor de la cámara
+Locate the Camera Monitor_goaldesc=Busca y recoge el monitor de la cámara
+Locate the Camera Monitor_goalcomp=

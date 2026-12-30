@@ -108,3 +108,25 @@ SpyPlead=MECCANOIDE CACCIATORE: "Vi prego, se non mi uccidete non farò nulla. Io
 
 StormtroopersCine=Fateli fuori...| Prima che loro facciano fuori voi!
 
+// Goals
+
+Destroy StormTrooper Leader_goalname=Annienta il comandante delle truppe d'assalto
+Destroy StormTrooper Leader_goalitem=Comandante delle truppe d'assalto
+Destroy StormTrooper Leader_goaldesc=Trova e distruggi il comandante delle truppe d'assalto.
+Destroy StormTrooper Leader_goalcomp=
+Disable Aft Matcen_goalname=Disattiva Aft Matcen
+Disable Aft Matcen_goalitem=Aft Matcen
+Disable Aft Matcen_goaldesc=Disattiva Aft Matcen mediante l'interruttore di controllo.
+Disable Aft Matcen_goalcomp=
+Shut down Engine Core_goalname=Ferma il nucleo motore
+Shut down Engine Core_goalitem=Sala della pompa del motore
+Shut down Engine Core_goaldesc=Vola attraverso la sala della pompa fino al nucleo del motore e ferma il reattore
+Shut down Engine Core_goalcomp=
+Eliminate Remaining StormTroopers_goalname=Elimina gli assaltatori superstiti
+Eliminate Remaining StormTroopers_goalitem=Assaltatore
+Eliminate Remaining StormTroopers_goaldesc=Elimina più Assaltatori infetti che puoi. L'interfaccia di riconoscimento ti permetterà di controllare il tuo stato.
+Eliminate Remaining StormTroopers_goalcomp=
+Reduce Infected Robot Threat_goalname=Riduci il numero di robot infetti
+Reduce Infected Robot Threat_goalitem=Robot infetti
+Reduce Infected Robot Threat_goaldesc=Ridimensiona la minaccia rappresentata dai robot infetti eliminando il comandante delle truppe d'assalto e più assaltatori che puoi.
+Reduce Infected Robot Threat_goalcomp=

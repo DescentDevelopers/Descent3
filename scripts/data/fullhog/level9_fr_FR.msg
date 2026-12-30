@@ -88,3 +88,33 @@ Transmitter=Réception d'une transmission encodée...
 
 TransmitterHave=GUIDEBOT: "Pour recevoir une transmission vidéo du transporteur, utilisez votre Transmetteur Espion!"
 
+// Goals
+
+Escort the Covert Cargo Ship_goalname=Escorter le Transporteur
+Escort the Covert Cargo Ship_goalitem=Transporteur
+Escort the Covert Cargo Ship_goaldesc=Protégez le transporteur pendant qu'il récupère des pièces pour un nouveau chasseur.
+Escort the Covert Cargo Ship_goalcomp=
+Collect Seismic Disruptors_goalname=Récupérer Disrupteurs Sismiques
+Collect Seismic Disruptors_goalitem=Centre de Contrôle
+Collect Seismic Disruptors_goaldesc=Touvez et récupérez les quatre disrupteurs sismiques.
+Collect Seismic Disruptors_goalcomp=
+Disrupt Storage Seismic Stabilizer_goalname=Débrayer stabilisateur sismique de l'entrepôt
+Disrupt Storage Seismic Stabilizer_goalitem=Stabilisateur sismique de l'entrepôt
+Disrupt Storage Seismic Stabilizer_goaldesc=Débrayez le stabilisateur sismique de l'entrepôt.
+Disrupt Storage Seismic Stabilizer_goalcomp=
+Disrupt Factory Seismic Stabilizer_goalname=Débrayer le stabilisateur sismique de l'usine
+Disrupt Factory Seismic Stabilizer_goalitem=Stabilisateur sismique de l'usine
+Disrupt Factory Seismic Stabilizer_goaldesc=Débrayez le stabilisateur sismique de l'usine principale.
+Disrupt Factory Seismic Stabilizer_goalcomp=
+Disrupt Assembly Seismic Stabilizer_goalname=Débrayer le stabilisateur sismique de l'assemblage
+Disrupt Assembly Seismic Stabilizer_goalitem=Stabilisateur sismique de l'assemblage
+Disrupt Assembly Seismic Stabilizer_goaldesc=Débrayez le stabilisateur sismique de l'usine d'assemblage.
+Disrupt Assembly Seismic Stabilizer_goalcomp=
+Disrupt Control Seismic Stabilizer_goalname=Débrayer Stabilisateur Sismique du centre de contrôle
+Disrupt Control Seismic Stabilizer_goalitem=Stabilisateur sismique du centre de contrôle 
+Disrupt Control Seismic Stabilizer_goaldesc=Débrayez le stabilisateur sismique du centre de contrôle.
+Disrupt Control Seismic Stabilizer_goalcomp=
+Disrupt All Four Seismic Stabilizers_goalname=Débrayer les quatre stabilisateurs sismiques
+Disrupt All Four Seismic Stabilizers_goalitem=Stabilisateurs sismiques
+Disrupt All Four Seismic Stabilizers_goaldesc=Débrayez les stabilisateurs sismiques pour créer une diversion et masquer la présence du transporteur.
+Disrupt All Four Seismic Stabilizers_goalcomp=

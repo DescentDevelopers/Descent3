@@ -49,3 +49,33 @@ TugStartMessage2= SCHLEPPSCHIFF: "Wir halten Funkstille, bis wir uns ein Bild vo
 XsecsOntheClock=GUIDEBOT: "%.0f Sekunden auf der Uhr!"
 YoucantUseKeyHere=
 
+// Goals
+
+Find the crashed CED ship_goalname=Das abgestürzte K.E.V.-Schiff finden
+Find the crashed CED ship_goalitem=Homunkulus-Höhle
+Find the crashed CED ship_goaldesc=Fliegen Sie durch die unterirdischen Nomadenhöhlen und finden Sie das abgestürzte K.E.V.-Schiff, das sie dort versteckt halten.
+Find the crashed CED ship_goalcomp=
+Find the Collectors' Icon_goalname=Finde das Sammler-Symbol
+Find the Collectors' Icon_goalitem=Sammler-Symbol
+Find the Collectors' Icon_goaldesc=Die Nomaden kontrollieren den Zugang zu den Höhlen durch die Wächter der Symbole
+Find the Collectors' Icon_goalcomp=
+Find the Builders' Icon_goalname=Das Baumeister-Symbol finden
+Find the Builders' Icon_goalitem=Baumeister-Symbol 
+Find the Builders' Icon_goaldesc=Die Nomaden kontrollieren den Zugang zu den Höhlen durch die Wächter der Symbole 
+Find the Builders' Icon_goalcomp=
+Use the icons_goalname=Die Symbole verwenden
+Use the icons_goalitem=Eingang zur Priesterhalle
+Use the icons_goaldesc=Verwenden Sie die Symbole aus Ihrem Inventars, um in verborgenere Teile der Nomadenhöhlen zu kommen
+Use the icons_goalcomp=
+Find the Priest's Icon_goalname=Das Priester-Symbol finden
+Find the Priest's Icon_goalitem=Priester-Symbol
+Find the Priest's Icon_goaldesc=Ein Symbol wird benötigt, um in die heilige Priesterstätte zu kommen
+Find the Priest's Icon_goalcomp=
+Use the Priest's Icon_goalname=Das Priester-Symbol verwenden
+Use the Priest's Icon_goalitem=Heilige Priesterstätte
+Use the Priest's Icon_goaldesc=Verwenden Sie das Priester-Symbol aus Ihrem Inventar, um in die heilige Priesterstätte zu gelangen
+Use the Priest's Icon_goalcomp=
+Enter the Nomad Caverns_goalname=Die Nomadenhöhlen betreten
+Enter the Nomad Caverns_goalitem=Ladeplattform 
+Enter the Nomad Caverns_goaldesc=Suchen Sie das Gelände ab und betreten Sie die Nomadenhöhlen. 
+Enter the Nomad Caverns_goalcomp=

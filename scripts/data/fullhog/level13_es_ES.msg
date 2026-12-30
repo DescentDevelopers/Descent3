@@ -53,3 +53,25 @@ ShipInfo1=Descargado el cuaderno de bitácora de sucesos de la nave... (MAYÚS+F8)
 ShipInfo2=10:59.04.04.3750: "Éste es el cuaderno de bitácora auditivo de emergencia de Kalmer, ingeniero jefe de la zona de popa. Se ha enviado el Matcen después de instalarle las piezas de repuesto del nuevo pedido 47632-09. Está produciendo tropas de asalto infectadas. Es imposible detener la fabricación. Evacuando tripulación de reparación."
 SpyPlead=DRONE CAZADOR: "Por favor... No os haré nada si no me disparáis. No soy como los demás."
 StormtroopersCine=Acaba con esos tipos...| Antes de que acaben contigo
+// Goals
+
+Destroy StormTrooper Leader_goalname=Destruye al líder de las tropas de asalto
+Destroy StormTrooper Leader_goalitem=Líder de tropas de asalto
+Destroy StormTrooper Leader_goaldesc=Encuentra y destruye al líder de las tropas de asalto.
+Destroy StormTrooper Leader_goalcomp=
+Disable Aft Matcen_goalname=Destactiva Aft Matcen
+Disable Aft Matcen_goalitem=Aft Matcen
+Disable Aft Matcen_goaldesc=Desactiva al Aft matcen utilizando el conmutador.
+Disable Aft Matcen_goalcomp=
+Shut down Engine Core_goalname=Desactiva el núcle del motor
+Shut down Engine Core_goalitem=Sala de sobrecarga del motor
+Shut down Engine Core_goaldesc=Vuela atravez de la sala de sobrecarga y desactiva el reactor
+Shut down Engine Core_goalcomp=
+Eliminate Remaining StormTroopers_goalname=Elimana al resto de las tropas de asalto
+Eliminate Remaining StormTroopers_goalitem=Agente de asalto
+Eliminate Remaining StormTroopers_goaldesc=Elimana todas las tropas de asalto posibles. Utiliza la interfaz de reconocimiento para seguir tu progreso.
+Eliminate Remaining StormTroopers_goalcomp=
+Reduce Infected Robot Threat_goalname=Reduce el número de robots infectados
+Reduce Infected Robot Threat_goalitem=Robots infectados
+Reduce Infected Robot Threat_goaldesc=Reduce el número de robots infectados destruyendo al líder de las tropas de asalto y couantos agentes de asalto sean posibles.
+Reduce Infected Robot Threat_goalcomp=

@@ -79,3 +79,41 @@ Spotted=ATTENZIONE: Allarme intruso! Attivare le difese della torretta!
 
 Work=Titano - Centro magazzinaggio del PTMC
 
+// Goals
+
+Get past the blocked entrance_goalname=Supera la porta bloccata
+Get past the blocked entrance_goalitem=Entrata bloccata
+Get past the blocked entrance_goaldesc=Distruggi l'entrata segreta che porta al deposito
+Get past the blocked entrance_goalcomp=
+Shoot switches to avoid forcefield_goalname=Spara ai commutatori per evitare il campo di forza
+Shoot switches to avoid forcefield_goalitem=Porta d'accesso all'ascensore
+Shoot switches to avoid forcefield_goaldesc=Disattiva tutti i meccanismi di bloccaggio del sistema di sicurezza e trova il modo di superare il campo di forza principale
+Shoot switches to avoid forcefield_goalcomp=
+Acquire the hub security key_goalname=Procurati la chiave di sicurezza del centro
+Acquire the hub security key_goalitem=Chiave di sicurezza
+Acquire the hub security key_goaldesc=Procurati la chiave di sicurezza del centro
+Acquire the hub security key_goalcomp=
+Release the prisoner_goalname=Libera il prigioniero
+Release the prisoner_goalitem=Cella del prigioniero
+Release the prisoner_goaldesc=Libera il prigioniero dalla sua cella distruggendo il generatore del campo di forza ausiliario e disattivando il campo di contenimento
+Release the prisoner_goalcomp=
+Escort the prisoner out_goalname=Accompagna fuori il prigioniero
+Escort the prisoner out_goalitem=Tunnel di uscita
+Escort the prisoner out_goaldesc=Aiuta il prigioniero a fuggire utilizzando i tunnel di uscita a chiusura sincronizzata.
+Escort the prisoner out_goalcomp=
+Rescue the Prisoner_goalname=Porta in salvo il prigioniero
+Rescue the Prisoner_goalitem=Pigioniero
+Rescue the Prisoner_goaldesc=Trova il modo di entrare nella torre della prigione e libera il pilota catturato
+Rescue the Prisoner_goalcomp=
+Disable secondary forcefield controls_goalname=Disattiva i controlli del campo di forza secondario
+Disable secondary forcefield controls_goalitem=Controlli del campo di forza secondario
+Disable secondary forcefield controls_goaldesc=Disattiva i controlli del campo di forza secondario
+Disable secondary forcefield controls_goalcomp=
+Destroy secondary forcefield generator_goalname=Disytuggi il generatore del campo di forza secondario
+Destroy secondary forcefield generator_goalitem=Generatore del campo di forza secondario
+Destroy secondary forcefield generator_goaldesc=Distruggi il generatore ausiliario del campo di forza secondario
+Destroy secondary forcefield generator_goalcomp=
+Destroy primary forcefield generators_goalname=Distruggi i generatori del campo di forza principale
+Destroy primary forcefield generators_goalitem=Generatori del campo di forza principale
+Destroy primary forcefield generators_goaldesc=Distruggi i generatori ausiliari del campo di forza principale
+Destroy primary forcefield generators_goalcomp=

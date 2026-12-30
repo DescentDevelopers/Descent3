@@ -44,3 +44,25 @@ TNTElevatorActivated=GUIDEBOT: "Fahrstuhl aktiviert."
 TNTRockWall=GUIDEBOT: "Ihre Waffen werden diese Felsbrocken nicht bewegen."
 TNTRockwalldestroyed=GUIDEBOT: "Ein Eingang wurde geöffnet."
 
+// Goals
+
+Locate Dravis' secret stronghold_goalname=Die geheime Festung von Dravis ausfindig machen
+Locate Dravis' secret stronghold_goalitem=Festung von Dravis
+Locate Dravis' secret stronghold_goaldesc=Dravis hat sich in den Ruinen der PTMC Nickel-Eisen-Mine MN0101 verschanzt. Sie müssen zuerst einen Weg in die Mine finden, bevor Sie seine Festung ausfindig machen.
+Locate Dravis' secret stronghold_goalcomp=
+Locate the Inner Stronghold Passkey_goalname=Den Hauptschlüssel zum Inneren der verborgenen Festung finden
+Locate the Inner Stronghold Passkey_goalitem=Geothermalkondensator-Kammer
+Locate the Inner Stronghold Passkey_goaldesc=Sie müssen den Hauptschlüssel zum Inneren der verborgenen Festung finden, um die Tür, die zu Dravis führt, zu öffnen.
+Locate the Inner Stronghold Passkey_goalcomp=
+Find the reactor's replacement fuse_goalname=Die Ersatzsicherung des Reaktors finden
+Find the reactor's replacement fuse_goalitem=Ersatzsicherung
+Find the reactor's replacement fuse_goaldesc=Um den Reaktor reparieren zu können, müssen Sie zuerst seine Ersatzsicherung finden.
+Find the reactor's replacement fuse_goalcomp=
+Repair the Reactor_goalname=Den Reaktor reparieren
+Repair the Reactor_goalitem=Reservereaktor
+Repair the Reactor_goaldesc=Der letzte Reparaturschritt ist das Einlegen der Sicherung und das Einschalten des Reaktors. Schiessen Sie einfach auf den Schalter, wenn Sie die Sicherung haben.
+Repair the Reactor_goalcomp=
+Locate the Back-up Reactor_goalname=Den Reservereaktor finden
+Locate the Back-up Reactor_goalitem=Energiequelle
+Locate the Back-up Reactor_goaldesc=Die meisten dieser alten Minen hatten Reservereaktoren für die Energieversorgung in Notfällen. Ihr Guide-Bot sollte die alten Stromkabel zu Ihrer Quelle zurückverfolgen können.
+Locate the Back-up Reactor_goalcomp=

@@ -63,3 +63,29 @@ SRADLabData=NOTES: Un accident récent au Labo de la D.A.R.S. a causé la mort de 
 
 SweitzerData=SUJET:  Dr. Karl Sweitzer, Officier de Recherche en Chef du Labo de la D.A.R.S sur la planète Tiris.  STATUT: Résilié.  NOTES: emprisonné à la Novak Corporate sur Phobos.  -SD
 
+// Goals
+
+Find the Main Data Retention Complex_goalname=Trouver le Centre Principal d'Information 
+Find the Main Data Retention Complex_goalitem=Centre Principal d'Information 
+Find the Main Data Retention Complex_goaldesc=Quittez les Tours Jumelles du Hangar et trouvez une entrée du Centre Principal d'Information.
+Find the Main Data Retention Complex_goalcomp=
+Get the Restricted Access Passkey_goalname=Trouver le passe d'accès réservé
+Get the Restricted Access Passkey_goalitem=Passe d'Accès Réservé
+Get the Restricted Access Passkey_goaldesc=Vous devez trouver le passe d'accès à l'ordinateur central d'archivage des données secrètres situé au niveau inférieur.
+Get the Restricted Access Passkey_goalcomp=
+Access the Mainframe_goalname=Se connecter à l'ordinateur central
+Access the Mainframe_goalitem=Central d'archivage des données secrètres
+Access the Mainframe_goaldesc=A l'aide de votre module de récupération de données incorporé, poussez le bras de connexion avec la proue de votre vaisseau pour amorcer la liaison avec l'ordinateur d'archivage des données secrètes. Votre ordinateur de bord cherchera les informations sur le Dr. Sweitzer.
+Access the Mainframe_goalcomp=
+Find Data on Sweitzer's Location_goalname=Trouver les données sur le Dr. Sweitzer
+Find Data on Sweitzer's Location_goalitem=
+Find Data on Sweitzer's Location_goaldesc=Fouillez le Central d'Information du CSGCI afin de localiser le dr. Karl Sweitzer. La PTMC utilise ce bâtiment pour stocker les fichiers sur ses employés et ses contrats. Nous avons donc de fortes chances d'y trouver les informations que nous cherchons.
+Find Data on Sweitzer's Location_goalcomp=
+Deactivate the Containment Forcefield_goalname=Désactiver le champ de confinement
+Deactivate the Containment Forcefield_goalitem=Interrupteur de confinement
+Deactivate the Containment Forcefield_goaldesc=Désactivez le champ de confinement en tirant sur l'interrupteur de confinement.
+Deactivate the Containment Forcefield_goalcomp=
+Escape the Facility_goalname=Quitter le centre
+Escape the Facility_goalitem=Sortie de service
+Escape the Facility_goaldesc=Echappez-vous par les portes de service.
+Escape the Facility_goalcomp=

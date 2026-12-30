@@ -91,3 +91,37 @@ Testing=Prova!
 
 WereGettinOut=RED ACROPOLIS: " Bel lavoro! Tutto il personale presente e le navette sono pronte al decollo. L'autodistruzione dei reattori avverrà in 90 secondi, perciò scappate subito! Correte all'uscita presso il fulcro principale!"
 
+// Goals
+
+Keep Reactor 1 Alive_goalname=Mantieni il reattore 1 in funzione
+Keep Reactor 1 Alive_goalitem=Reattore 1
+Keep Reactor 1 Alive_goaldesc=
+Keep Reactor 1 Alive_goalcomp=
+Keep Reactor 2 Alive_goalname=Mantieni il reattore 2 in funzione
+Keep Reactor 2 Alive_goalitem=Reattore 2
+Keep Reactor 2 Alive_goaldesc=
+Keep Reactor 2 Alive_goalcomp=
+Keep Reactor 3 Alive_goalname=Mantieni il reattore 3 in funzione
+Keep Reactor 3 Alive_goalitem=Reattore 3
+Keep Reactor 3 Alive_goaldesc=
+Keep Reactor 3 Alive_goalcomp=
+Keep Reactor 4 Alive_goalname=Mantieni il reattore 4 in funzione
+Keep Reactor 4 Alive_goalitem=Reattore 4
+Keep Reactor 4 Alive_goaldesc=
+Keep Reactor 4 Alive_goalcomp=
+Keep Reactor 5 Alive_goalname=Mantieni il reattore 5 in funzione
+Keep Reactor 5 Alive_goalitem=Reattore 5
+Keep Reactor 5 Alive_goaldesc=
+Keep Reactor 5 Alive_goalcomp=
+Defend Red Acropolis and Escape_goalname=Difendi Red Acropolis e fuggi
+Defend Red Acropolis and Escape_goalitem=Red Acropolis
+Defend Red Acropolis and Escape_goaldesc=Attiva e difendi la rete elettrica di Red Acropolis
+Defend Red Acropolis and Escape_goalcomp=
+Keep 3 of the 5 reactors alive_goalname=Mantieni 3 reattori su 5 in funzione 
+Keep 3 of the 5 reactors alive_goalitem=Rete elettrica di Red Acropolis
+Keep 3 of the 5 reactors alive_goaldesc=Mantieni 3 reattori su 5 in funzione per permettere al personale di scappare
+Keep 3 of the 5 reactors alive_goalcomp=
+Escape from Red Acropolis_goalname=Scappa da Red Acropolis
+Escape from Red Acropolis_goalitem=Uscita di emergenza
+Escape from Red Acropolis_goaldesc=Scappa prima che venga attivata la sequenza di autodistruzione
+Escape from Red Acropolis_goalcomp=

@@ -92,3 +92,25 @@ TNTRockWall=ROBOT-GUIDA: "Le tue armi non sono in grado di spostare questi massi
 
 TNTRockwalldestroyed=ROBOT-GUIDA: "È stato aperto un varco."
 
+// Goals
+
+Locate Dravis' secret stronghold_goalname=Localizza il nascondiglio segreto di Dravis
+Locate Dravis' secret stronghold_goalitem=Il nascondiglio di Dravis
+Locate Dravis' secret stronghold_goaldesc=Dravis si è nascosto tra le rovine della miniera di nickel-ferro MN0101 del PTMC. Dovrai trovare il modo di entrare nella miniera per poi localizzare il suo nascondiglio.
+Locate Dravis' secret stronghold_goalcomp=
+Locate the Inner Stronghold Passkey_goalname=Localizza il Pass per arrivare al nascondiglio interno
+Locate the Inner Stronghold Passkey_goalitem=Sala del condensatore geotermico
+Locate the Inner Stronghold Passkey_goaldesc=Devi avere il Pass del nascondiglio per aprire la porta che conduce da Dravis.
+Locate the Inner Stronghold Passkey_goalcomp=
+Find the reactor's replacement fuse_goalname=Trova il fusibile di ricambio per il reattore.
+Find the reactor's replacement fuse_goalitem=Fusibile di ricambio
+Find the reactor's replacement fuse_goaldesc=Prima di poter attivare i centri d'energia, dovrai trovare il fusibile di ricambio.
+Find the reactor's replacement fuse_goalcomp=
+Repair the Reactor_goalname=Ripara il reattore
+Repair the Reactor_goalitem=Reattore ausiliario
+Repair the Reactor_goaldesc=Per concludere la riparazione, dovrai inserire il fusibile e accendere il reattore. Spara all'interruttore non appena trovi il fusibile.
+Repair the Reactor_goalcomp=
+Locate the Back-up Reactor_goalname=Trova il fusibile di ricambio per il reattore
+Locate the Back-up Reactor_goalitem=Fusibile di ricambio
+Locate the Back-up Reactor_goaldesc=Molte di queste vecchie miniere avevano un reattore ausiliario che veniva utilizzato per generare corrente in situazioni di emergenza. Il Robot-Guida dovrebbe essere in grado di risalire le vecchie linee elettriche fino alla loro origine.
+Locate the Back-up Reactor_goalcomp=

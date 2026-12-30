@@ -109,3 +109,25 @@ SpyPlead=HUNTER DRONE: "S'il vous plaît - Je ne ferai rien si vous ne me tuez pa
 
 StormtroopersCine=Butez ces gars...| Avant qu'ils ne vous fassent la peau !
 
+// Goals
+
+Destroy StormTrooper Leader_goalname=Détruire le Chef des troupes d'assaut
+Destroy StormTrooper Leader_goalitem=Chef des troupes d'assaut
+Destroy StormTrooper Leader_goaldesc=Trouvez et éliminez le chef des troupes d'assaut.
+Destroy StormTrooper Leader_goalcomp=
+Disable Aft Matcen_goalname=Désactiver le robogène arrière 
+Disable Aft Matcen_goalitem=robogène arrière
+Disable Aft Matcen_goaldesc=Désactivez le robogène arrière en déclenchant l'interrupteur de contrôle.
+Disable Aft Matcen_goalcomp=
+Shut down Engine Core_goalname=Arrêter le coeur du réacteur
+Shut down Engine Core_goalitem=Salle du réacteur
+Shut down Engine Core_goaldesc=Volez à travers la salle du réacteur jusqu'au coeur de la machine et arrêtez le réacteur.
+Shut down Engine Core_goalcomp=
+Eliminate Remaining StormTroopers_goalname=Eliminer les troupes d'assaut restantes
+Eliminate Remaining StormTroopers_goalitem=agent d'assaut
+Eliminate Remaining StormTroopers_goaldesc=Vous devez éliminer le plus possible d'agents d'assaut infectés. L'interface de reconnaissance vous aidera à suivre votre progression.
+Eliminate Remaining StormTroopers_goalcomp=
+Reduce Infected Robot Threat_goalname=Réduire le nombre de robots infectés
+Reduce Infected Robot Threat_goalitem=robots infectés 
+Reduce Infected Robot Threat_goaldesc=Minimisez la menace posée par les robots infectés en détruisant le chef des troupes d'assaut ainsi que le plus possible de robots infectés.
+Reduce Infected Robot Threat_goalcomp=

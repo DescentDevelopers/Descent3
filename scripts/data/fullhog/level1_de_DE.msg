@@ -31,3 +31,29 @@ SingleFireSwitch=GUIDEBOT: "Brennkammerschalter ausgelöst."
 SRADLabData=ANMERKUNGEN:  Jüngstes SAFA-Laborunglück kostete 17 Spitzenwissenschaftlern das Leben.  Dr. Schweitzers Beschäftigungsverhältnis beendet.  --SD
 SweitzerData=THEMA:  Dr. Schweitzer, Karl  Forschungsleiter des SAFA Labors auf dem Planeten Tiris.  STATUS:  Entlassen.  ANMERKUNGEN:  Sitzt im Novak Firmengefängnis auf Phobos ein.  --SD
 
+// Goals
+
+Find the Main Data Retention Complex_goalname=Den Haupt-Datenspeicherungskomplex finden
+Find the Main Data Retention Complex_goalitem=Haupt-Datenspeicherungskomplex
+Find the Main Data Retention Complex_goaldesc=Finden Sie aus den Zwillingstürmen des Hangar-Terminals heraus, und suchen Sie einen Eingang zum Haupt-Datenspeicherungskomplex.
+Find the Main Data Retention Complex_goalcomp=
+Get the Restricted Access Passkey_goalname=Den Zugangsberechtigungsschlüssel finden
+Get the Restricted Access Passkey_goalitem=Zugangsberechtigungsschlüssel 
+Get the Restricted Access Passkey_goaldesc=Sie müssen einen Schlüssel finden, um den Grossrechner auf der unteren Ebene ausfindig zu machen und auf den Geheimdatenspeicher zugreifen zu können.
+Get the Restricted Access Passkey_goalcomp=
+Access the Mainframe_goalname=Auf den Grossrechner zugreifen 
+Access the Mainframe_goalitem=Geheimdatenspeicherungs-Grossrechner
+Access the Mainframe_goaldesc=Stossen Sie mit der Nase Ihres Schiffes an den Verbindungsarm, um den Zugriff auf den Grossrechner über das in Ihr Schiff eingebaute Datenempfangsmodul zu starten. Ihr Schiffscomputer wird nach Informationen über Dr. Schweitzer suchen.
+Access the Mainframe_goalcomp=
+Find Data on Sweitzer's Location_goalname=Daten über Schweitzers Aufenthaltsort finden
+Find Data on Sweitzer's Location_goalitem=
+Find Data on Sweitzer's Location_goaldesc=Suchen Sie im weitläufigen PTMC KM&ÖA Datenspeicherungscenter nach Daten, die Hinweise über den Verbleib von Dr. Karl Schweitzer geben. Da diese Einrichtung von der PTMC zur Speicherung gewaltiger Informationsmengen über Angestellte und Verträge genutzt wird, sind die Chancen gut, die benötigten Daten zu finden.
+Find Data on Sweitzer's Location_goalcomp=
+Deactivate the Containment Forcefield_goalname=Das Eindämmungskraftfeld deaktivieren 
+Deactivate the Containment Forcefield_goalitem=Eindämmungsschalter
+Deactivate the Containment Forcefield_goaldesc=Deaktivieren Sie das Eindämmungskraftfeld, indem Sie auf den Eindämmungsschalter schiessen.
+Deactivate the Containment Forcefield_goalcomp=
+Escape the Facility_goalname=Die Einrichtung verlassen 
+Escape the Facility_goalitem=Wartungsausgang
+Escape the Facility_goaldesc=Schiessen Sie sich Ihren Weg durch die Wartungstüren frei.
+Escape the Facility_goalcomp=

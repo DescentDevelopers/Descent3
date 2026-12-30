@@ -44,3 +44,25 @@ TNTElevatorActivated=GUIDEBOT: "Ascenseur activé."
 TNTRockWall=GUIDEBOT: "Vos armes ne feront pas bougeront pasont pas ces rochers d'un pouce !."
 TNTRockwalldestroyed=GUIDEBOT: "Un passage a été ouvert."
 
+// Goals
+
+Locate Dravis' secret stronghold_goalname=Localiser la forteresse secrète de Dravis
+Locate Dravis' secret stronghold_goalitem=Forteresse de Dravis
+Locate Dravis' secret stronghold_goaldesc=Dravis s'est caché dans les ruines de l'ancienne mine MN0101 de fer-nickel de la PTMC. Trouver tout d'abord un moyen d'accéder à la mine pour pouvoir localiser sa forteresse.
+Locate Dravis' secret stronghold_goalcomp=
+Locate the Inner Stronghold Passkey_goalname=Trouver le passe de la forteresse intérieure
+Locate the Inner Stronghold Passkey_goalitem=Salle du condensateur géothermique
+Locate the Inner Stronghold Passkey_goaldesc=Vous devez trouver le passe de la forteresse intérieure pour déverrouiller la porte menant à Dravis.
+Locate the Inner Stronghold Passkey_goalcomp=
+Find the reactor's replacement fuse_goalname=Trouver le fusible de rechange du réacteur
+Find the reactor's replacement fuse_goalitem=fusible de rechange
+Find the reactor's replacement fuse_goaldesc=Vous devrez trouver le fusible de rechange pour activer les centres d'énergie.
+Find the reactor's replacement fuse_goalcomp=
+Repair the Reactor_goalname=Réparer le réacteur
+Repair the Reactor_goalitem=Réacteur de secours
+Repair the Reactor_goaldesc=Pour terminer la réparation du réacteur, insérez le fusible et allumez le réacteur. Vous n'aurez qu'à tirer sur l'interrupteur lorsque vous aurez le fusible.
+Repair the Reactor_goalcomp=
+Locate the Back-up Reactor_goalname=Trouver le réacteur de secours
+Locate the Back-up Reactor_goalitem=Source d'énergie
+Locate the Back-up Reactor_goaldesc=La plupart de ces vieilles mines disposait d'un réacteur de secours pour produire de l'énergie en cas d'urgence. Votre guidebot devrait pouvoir remonter les vieilles lignes électriques jusqu'à leur source.
+Locate the Back-up Reactor_goalcomp=

@@ -54,3 +54,25 @@ ShipInfo2=10:59.04.04.3750: "Dies ist eine Notfall-Sprachaufzeichnung des hinter
 SpyPlead=JÄGERDRONE: "Bitte - ich werde nichts tun, wenn Sie mich nicht erschiessen - Ich bin nicht so wie die anderen!"
 StormtroopersCine=Erledigen Sie diese Kerle...| Bevor Sie selbst erledigt werden!
 
+// Goals
+
+Destroy StormTrooper Leader_goalname=Den Anführer der StormTrooper vernichten
+Destroy StormTrooper Leader_goalitem=Anführer der StormTrooper
+Destroy StormTrooper Leader_goaldesc=Finden und zerstören Sie den Anführer der StormTrooper
+Destroy StormTrooper Leader_goalcomp=
+Disable Aft Matcen_goalname=Hinteres Matcen deaktivieren
+Disable Aft Matcen_goalitem=Hinteres Matcen
+Disable Aft Matcen_goaldesc=Deaktivieren Sie das hintere Matcen, indem Sie den Steuerungsschalter betätigen.
+Disable Aft Matcen_goalcomp=
+Shut down Engine Core_goalname=Maschinenkern abschalten
+Shut down Engine Core_goalitem=Maschinen-Spannungskammer
+Shut down Engine Core_goaldesc=Fliegen Sie durch die Maschinen-Spannungskammer in den Maschinenkern und schalten Sie den Reaktor ab.
+Shut down Engine Core_goalcomp=
+Eliminate Remaining StormTroopers_goalname=Die übrigen StormTrooper eliminieren
+Eliminate Remaining StormTroopers_goalitem=StormTrooper
+Eliminate Remaining StormTroopers_goaldesc=Eliminieren sie so viele StormTrooper wie möglich. Benutzen Sie das Aufklärungs-Interface, um Ihren Fortschritt zu verfolgen.
+Eliminate Remaining StormTroopers_goalcomp=
+Reduce Infected Robot Threat_goalname=Die Bedrohung durch infizierte Roboter reduzieren
+Reduce Infected Robot Threat_goalitem=Infizierte Roboter
+Reduce Infected Robot Threat_goaldesc=Reduzieren Sie die Bedrohung, die von den infizierten Robotern ausgeht, indem Sie den Anführer der StormTrooper und so viele StormTrooper wie möglich zerstören.
+Reduce Infected Robot Threat_goalcomp=

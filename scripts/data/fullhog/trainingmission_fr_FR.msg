@@ -49,3 +49,9 @@ UseCameraMonitor=Formidable. Vous êtes à présent en possession des unités de cam
 WeaponsEnabled=Vos armes sont maintenant opérationnelles. Vous disposez de l'arme primaire et de l'arme secondaire.
 Welcome=Bienvenue au centre d'entraînement de Descent 3.
 
+// Goals
+
+Locate the Camera Monitor_goalname=Trouver le moniteur de caméra
+Locate the Camera Monitor_goalitem=Moniteur de caméra 
+Locate the Camera Monitor_goaldesc=Trouvez et récupérez le Moniteur de Caméra.
+Locate the Camera Monitor_goalcomp=
