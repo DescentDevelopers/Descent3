@@ -49,7 +49,7 @@ EndCine=
 
 EndMission=COMMANDANT CDT: "Vous avez éliminé toutes les troupes d'assaut. Bien joué !"
 
-EngineDown=GUIDEBOT: "Objectif Tertiaire réussi ! Coupure Cœur Moteur."
+EngineDown=GUIDEBOT: "Objectif Tertiaire réussi ! Coupure Coeur Moteur."
 
 EngineMisfire=GUIDEBOT: "ATTENTION - DEFAUT ALLUMAGE MOTEUR!!"
 

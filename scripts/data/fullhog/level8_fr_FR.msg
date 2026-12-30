@@ -12,8 +12,8 @@ CoolFanDestroyed=GUIDEBOT: "Ventilateur d'admission due réseau primaire de refro
 CoolFanInvulnerable=GUIDEBOT: "Vos armes n'ont aucun effet !"
 CoolingSystemClock=GUIDEBOT: "L'horloge du Régulateur Thermique a été activée.  Accès impossible avant queque la fin due cycle de 32 heures soit achevé."
 CoolingSystemEngaged=GUIDEBOT: "RegulateurRégulateur Thermique activé:  fermeture des Events conduits de vVapeur, et ouverture des pSiphons Puits de Cchaleur."
-CoreTempAboveNormal=GUIDEBOT: "Sans le sSystème de RefroidissmentRefroidissement en état de marchemarche, la température du Coeœur de la Raffinerie montera indéfiniment."
-CoreTempCritical=GUIDEBOT: "Maintenant que son ventilateur d'admission priamaireprimaire est détruit, la température du Coeœur de la Rraffinerie vava monter  doucement lentement vers son point critique."
+CoreTempAboveNormal=GUIDEBOT: "Sans le sSystème de RefroidissmentRefroidissement en état de marchemarche, la température du Coeur de la Raffinerie montera indéfiniment."
+CoreTempCritical=GUIDEBOT: "Maintenant que son ventilateur d'admission priamaireprimaire est détruit, la température du Coeur de la Rraffinerie vava monter  doucement lentement vers son point critique."
 DoorUnlocked=GUIDEBOT: "Porte voisine déverouilléedéverrouillée à proximité !"
 ElevatorAlreadyDown=GUIDEBOT: "L'Ascenseur du Hangar est déjà en bas."
 ElevatorDOWN=GUIDEBOT: "L'Ascenseur du Hangar descend."
@@ -32,8 +32,3 @@ Mayday=FREGATE:  "Contrôle Hangar pour Frégate Médicale Rossignol, demande autor
 MessageFromFrigate=Transmission de Données en pProvenance de la FégateFrégate Médicale...  SHIFT-+F8
 Passkey=Passe Sécurité Hangar
 WeaponsPlantData=La cartouche est en eassez mauvais état, mais votre Guidebot arrive à extraire des informations qui pourraient être utiles.  Les données font référence à une Usine SRAD d'Armement de la DARSu SRAD qui n'est sur aucune carte de navigation de lau PTMC.  Il va falloir aller y faire un tour plus tard, ça c'est sûr.
-
-[E1]Assurer cohérence avec traduction retenue (audio)
-[E2]Assurer cohérence avec traduction retenue (audio)
-[E3]Assurer cohérence avec traduction retenue (audio)
-[E4]Assurer cohérence avec traduction retenue (audio)

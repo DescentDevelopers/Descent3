@@ -19,7 +19,7 @@ BaseAlertStatus=ROBOT-GUIDA: "Il Centro di Comando si trova ora in stato di Alle
 
 CannonHitPlayer=ROBOT-GUIDA: "Il cannone di superficie ha sparato!"
 
-CrashedShipGame=Pilota ricognitore T Murphy S.O.S! Nave in fiamme. Tutti i sistemi fuori uso. Scendo, Ripeto, ...Scendo. La base Š strettamente sorvegliata. Dovr• fare attenzione alle torri di guardia.... Per non essere visto avrei dovuto utilizzare il sistema stealth! Ora Š troppo tardi
+CrashedShipGame=Pilota ricognitore T Murphy S.O.S! Nave in fiamme. Tutti i sistemi fuori uso. Scendo, Ripeto, ...Scendo. La base è strettamente sorvegliata. Dovrò fare attenzione alle torri di guardia.... Per non essere visto avrei dovuto utilizzare il sistema stealth! Ora è troppo tardi
 
 CrashedShipHud=Hai trovato il libro di bordo del Pilota  (MAIUSC-F8)
 
@@ -35,11 +35,11 @@ GuardTowerAlertedHG=ROBOT-GUIDA: "La guardia dell'hangar ha allertato la torre!"
 
 HangerCamSawPlayer=ROBOT-GUIDA: "La telecamera di sorveglianza dell'hangar ti ha individuato!"
 
-HangerDoorUnlocked=ROBOT-GUIDA: "La porta dell'hangar Š stata aperta."
+HangerDoorUnlocked=ROBOT-GUIDA: "La porta dell'hangar è stata aperta."
 
 HangerGuardSpotted=ROBOT-GUIDA: "La guardia dell'hangar ti ha individuato!"
 
-HangerMsgGame=REGISTRO: Ieri abbiamo avuto un problema con la telecamera di sorveglianza dell'hangar che ha male identificato una nave da carico. Sono state attivate le difese della torretta e la nave Š stata irrimediabilmente danneggiata. I rottami sono stati scaricati nella vecchia miniera secondo protocollo.
+HangerMsgGame=REGISTRO: Ieri abbiamo avuto un problema con la telecamera di sorveglianza dell'hangar che ha male identificato una nave da carico. Sono state attivate le difese della torretta e la nave è stata irrimediabilmente danneggiata. I rottami sono stati scaricati nella vecchia miniera secondo protocollo.
 
 HangerMsgHUD=Registro sicurezza hangar scaricato... (MAIUSC-F8)
 
@@ -47,15 +47,15 @@ InitInterfaceCin=ROBOT-GUIDA: "Sto inizializzando l'interfaccia dati..."
 
 InterfaceAcquired=ROBOT-GUIDA: "Hai avuto un'interfaccia dati modello P103Z."
 
-InterfaceHasNoPower=ROBOT-GUIDA: "Il pannello di controllo trasferimento dati Š al momento spento."
+InterfaceHasNoPower=ROBOT-GUIDA: "Il pannello di controllo trasferimento dati è al momento spento."
 
-InterfaceInitialized=ROBOT-GUIDA: "L'interfaccia dati della nave Š stata inizializzata."
+InterfaceInitialized=ROBOT-GUIDA: "L'interfaccia dati della nave è stata inizializzata."
 
 InterfacePowerOff=ROBOT-GUIDA: "Alimentazione del pannello di controllo del trasferimento dati disinserita."
 
-InterfacePowerOn=ROBOT-GUIDA: "L'alimentazione del pannello di controllo trasferimento dati Š attiva."
+InterfacePowerOn=ROBOT-GUIDA: "L'alimentazione del pannello di controllo trasferimento dati è attiva."
 
-InterfacePrepDenied=ROBOT-GUIDA: "Errore: L'interfaccia dati Š incompatibile o assente."
+InterfacePrepDenied=ROBOT-GUIDA: "Errore: L'interfaccia dati è incompatibile o assente."
 
 InterfacePrepInstHUD=Istruzioni di preparazione interfaccia scaricate... (MAIUSC-F8)
 
@@ -65,25 +65,25 @@ IntroText=The Moon - Centro di Comando Lunare CDT
 
 JuggAlertedBase=ROBOT-GUIDA: "Il Juggernaut ha allertato la base Comm!"
 
-JuggAlertWarning=ROBOT-GUIDA: "Il Juggernaut Š diretto alla base Comm... Fermalo prima che arrivi!"
+JuggAlertWarning=ROBOT-GUIDA: "Il Juggernaut è diretto alla base Comm... Fermalo prima che arrivi!"
 
 JuggSawPlayer=ROBOT-GUIDA: "Il Juggernaut ti ha individuato!"
 
-MatcenActivated=ROBOT-GUIDA: "Questo Matcen Š attivo."
+MatcenActivated=ROBOT-GUIDA: "Questo Matcen è attivo."
 
-MatcenDeactivated=ROBOT-GUIDA: "Questo Matcen Š stato disattivato."
+MatcenDeactivated=ROBOT-GUIDA: "Questo Matcen è stato disattivato."
 
 MemPlasmaGame=INFO: Per collegarsi al Centro principale trasferimento dati alcune interfacce dati richiedono una carica di memoria al plasma.  Il dispositivo qui sotto genera continue cariche (a meno che la funzione di generazione non sia stata disattivata).
 
 MemPlasmaHUD=Ricevute informazioni sulla carica di memoria al plasma... (MAIUSC-F8)
 
-MemPlasmaLost=ROBOT-GUIDA: "La tua carica di memoria al plasma Š finita!"
+MemPlasmaLost=ROBOT-GUIDA: "La tua carica di memoria al plasma è finita!"
 
 MemPlasmaObtained=ROBOT-GUIDA: "Ottenuta carica di memoria al plasma (durata %d secondi)"
 
-MemPlasmaOff=ROBOT-GUIDA: "La funzione di generazione di memoria al plasma Š stata disattivata."
+MemPlasmaOff=ROBOT-GUIDA: "La funzione di generazione di memoria al plasma è stata disattivata."
 
-MemPlasmaOn=ROBOT-GUIDA: "La funzione di generazione di memoria al plasma Š stata attivata."
+MemPlasmaOn=ROBOT-GUIDA: "La funzione di generazione di memoria al plasma è stata attivata."
 
 NanoPlasmaDefOff=ROBOT-GUIDA: "Le difese nano plasma del trasferimento dati sono state disattivate."
 
@@ -93,7 +93,7 @@ NoEntry=Vietato l'ingresso oltre questo punto!
 
 Secret1=Hai trovato un'area segreta!
 
-UplinkCenterGame=INFO: Benvenuto nel Centro trasferimento dati. Quando il Controllo avr... autorizzato il caricamento dati potrai posizionare la nave direttamente tra i nodi al plasma. Se Š tutto in ordine, il trasferimento avr... immediatamente inizio.
+UplinkCenterGame=INFO: Benvenuto nel Centro trasferimento dati. Quando il Controllo avr... autorizzato il caricamento dati potrai posizionare la nave direttamente tra i nodi al plasma. Se è tutto in ordine, il trasferimento avr... immediatamente inizio.
 
 UplinkCenterHUD=Ricevute istruzioni per trasferimento dati... (MAIUSC-F8)
 
@@ -109,15 +109,15 @@ UplinkErrorNoChg=ROBOT-GUIDA: "Errore: Riscontrata insufficiente carica di memor
 
 UplinkErrorNoInit=ROBOT-GUIDA: "Errore: I dati della nave origine non sono stati inizializzati."
 
-UplinkErrorNoInt=ROBOT-GUIDA: "Errore: La nave origine non Š munita di una interfaccia dati compatibile.."
+UplinkErrorNoInt=ROBOT-GUIDA: "Errore: La nave origine non è munita di una interfaccia dati compatibile.."
 
-UplinkErrorNoPlasma=ROBOT-GUIDA: "Errore: La scorta di plasma per il Trasferimento centrale dati non Š attiva."
+UplinkErrorNoPlasma=ROBOT-GUIDA: "Errore: La scorta di plasma per il Trasferimento centrale dati non è attiva."
 
-UplinkErrorNotAct=ROBOT-GUIDA: "Errore: Il Controllo trasferimento dati non Š stato attivato."
+UplinkErrorNotAct=ROBOT-GUIDA: "Errore: Il Controllo trasferimento dati non è stato attivato."
 
-UplinkPlasmaOff=ROBOT-GUIDA: "La scorta di plasma per il trasferimento dati Š finita."
+UplinkPlasmaOff=ROBOT-GUIDA: "La scorta di plasma per il trasferimento dati è finita."
 
-UplinkPlasmaOn=ROBOT-GUIDA: "La scorta di plasma per il trasferimento dati Š attiva."
+UplinkPlasmaOn=ROBOT-GUIDA: "La scorta di plasma per il trasferimento dati è attiva."
 
 UploadingVirus=
 
@@ -133,7 +133,7 @@ ZCanyonAmbush=ROBOT-GUIDA: "Questa faccenda non mi piace..."
 
 ZCanyonRun=ROBOT-GUIDA: "La guardia del canyon sta scappando!  Prendilo! "
 
-ZCBAlerted=ROBOT-GUIDA: "La Base Comando Š stata allertata!"
+ZCBAlerted=ROBOT-GUIDA: "La Base Comando è stata allertata!"
 
 ZCBNoticed=ROBOT-GUIDA: "La guardia della Base Comando ti ha individuato! "
 
