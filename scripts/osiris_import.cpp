@@ -143,8 +143,6 @@ AI_IsObjReachable_fp AI_IsObjReachable;
 Game_GetDiffLevel_fp Game_GetDiffLevel;
 Game_GetLanguage_fp Game_GetLanguage;
 Path_Value_fp Path_Value;
-LoadMessages_fp Loc_LoadMessages;
-FreeMessages_fp Loc_FreeMessages;
 GetMessage_fp Loc_GetMessageBank;
 
 void osicommon_Initialize(tOSIRISModuleInit *mi) {
@@ -272,7 +270,5 @@ void osicommon_Initialize(tOSIRISModuleInit *mi) {
   Game_GetDiffLevel = (Game_GetDiffLevel_fp)mi->fp[120];
   Game_GetLanguage = (Game_GetLanguage_fp)mi->fp[121];
   Path_Value = (Path_Value_fp)mi->fp[122];
-  Loc_LoadMessages = (LoadMessages_fp)mi->fp[123];
-  Loc_FreeMessages = (FreeMessages_fp)mi->fp[124];
-  Loc_GetMessageBank = (GetMessage_fp)mi->fp[125];
+  Loc_GetMessageBank = (GetMessage_fp)mi->fp[123];
 }
