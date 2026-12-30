@@ -29,7 +29,6 @@
 #include "DallasFuncs.h"
 
 #include "module.h"
-#include "pstypes.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -46,9 +45,6 @@ DLLEXPORT int STDCALL SaveRestoreState(void *file_ptr, uint8_t saving_state);
 #ifdef __cplusplus
 }
 #endif
-
-// Script name fallback
-#define SCRIPT_NAME "barney"
 
 // =================
 // Script ID Numbers
@@ -146,9 +142,8 @@ const char **Goal_names = nullptr;
 int *Goal_indexes = nullptr;
 
 // Global storage for level script messages
-#define TXT(MSG) Loc_GetMessageBank(SCRIPT_NAME, MSG)
-#define ReadMessageFile(filename) Loc_LoadMessages(SCRIPT_NAME, filename)
-#define ClearMessageList() Loc_FreeMessages(SCRIPT_NAME)
+static const char *mod_name;
+#define TXT(MSG) Loc_GetMessageBank(mod_name, MSG)
 
 // ===============
 // InitializeDLL()
@@ -163,16 +158,7 @@ char STDCALL InitializeDLL(tOSIRISModuleInit *func_list) {
 
   ClearGlobalActionCtrs();
   dfInit();
-
-  // Build the filename of the message file
-  std::filesystem::path filename = SCRIPT_NAME;
-  if (func_list->script_identifier != nullptr) {
-    filename = std::filesystem::path(func_list->script_identifier).stem();
-  }
-  filename.replace_extension(".msg");
-  if (!ReadMessageFile(filename)) {
-    mprintf(0, "ERROR: Could not load message file - %s\n", PATH_TO_CSTR(filename));
-  }
+  mod_name = func_list->script_identifier;
 
   int j;
 
@@ -221,7 +207,7 @@ char STDCALL InitializeDLL(tOSIRISModuleInit *func_list) {
 // =============
 // ShutdownDLL()
 // =============
-void STDCALL ShutdownDLL(void) { ClearMessageList(); }
+void STDCALL ShutdownDLL(void) {}
 
 // ===============
 // GetGOScriptID()
