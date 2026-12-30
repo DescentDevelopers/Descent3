@@ -66,9 +66,10 @@ size_t MsgBank::SetLanguage(const std::string &language) {
 
 size_t MsgBank::ReloadBank() {
   // First load English messages as failback
-  ParseFile(m_message_path);
+  std::filesystem::path result = ResolveFilename(DEFAULT_LANGUAGE);
+  ParseFile(result);
   // Now load desired language
-  std::filesystem::path result = ResolveFilename();
+  result = ResolveFilename(m_current_language);
   if (m_current_language != DEFAULT_LANGUAGE && result != m_message_path) {
     ParseFile(result);
   }
@@ -77,23 +78,19 @@ size_t MsgBank::ReloadBank() {
   return m_messages_count;
 }
 
-std::filesystem::path MsgBank::ResolveFilename() {
-  if (m_current_language == DEFAULT_LANGUAGE) {
-    return m_message_path;
-  }
-
+std::filesystem::path MsgBank::ResolveFilename(const std::string &language) {
   // Probe new file names
   std::filesystem::path result = m_message_path.parent_path() / m_message_path.stem();
-  result += "_" + m_current_language;
+  result += "_" + language;
   result.replace_extension(".msg");
   if (cfexist(result)) {
     return result;
   }
 
   // Failed, try legacy names
-  if (LANG_SUFFIXES.find(m_current_language) != LANG_SUFFIXES.end()) {
+  if (LANG_SUFFIXES.find(language) != LANG_SUFFIXES.end()) {
     result = m_message_path.parent_path() / m_message_path.stem();
-    result += LANG_SUFFIXES.at(m_current_language);
+    result += LANG_SUFFIXES.at(language);
     result.replace_extension(".msg");
     if (cfexist(result)) {
       return result;

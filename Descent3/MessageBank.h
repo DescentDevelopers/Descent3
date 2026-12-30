@@ -113,15 +113,15 @@ public:
 
 private:
   /**
-   * Resolve filename depending on current language.
-   * Function uses m_message_path as base. If language is English, m_message_path will be returned.
-   * Otherwise function will check file with locale suffix (like name_de_DE.msg). If this file is
-   * found, and m_current_language is German, French, Italian or Spanish,
+   * Resolve filename depending on specified language.
+   * Function uses m_message_path as base and checks file with locale suffix (like name_de_DE.msg).
+   * If this file is not found, and m_current_language is German, French, Italian or Spanish,
    * legacy suffix will be used (like name_GER.msg); if there no such name at all,
-   * m_message_path will be returned, meaning that English messages will be loaded.
+   * m_message_path will be returned, meaning that legacy English messages will be loaded.
+   * @param language language code (like en_US)
    * @return name of file
    */
-  std::filesystem::path ResolveFilename();
+  std::filesystem::path ResolveFilename(const std::string &language);
 
   /**
    * Parse file and load messages into internal storage

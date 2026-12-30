@@ -185,6 +185,8 @@
  * $NoKeywords: $
  */
 
+#include <string>
+
 #include "screens.h"
 #include "newui.h"
 #include "game.h"
@@ -535,6 +537,7 @@ void SinglePlayerPostLevelResults() {
     curline++;
   }
 
+  std::string bank_name = std::filesystem::path(Current_level->filename).stem().u8string();
   for (j = 0; (j < Level_goals.GetNumGoals()) && (curline < MAX_PLR_LINES); j++) {
     int goal_status;
 
@@ -544,13 +547,10 @@ void SinglePlayerPostLevelResults() {
       {
         char txt[64];
         Level_goals.GoalGetName(j, txt, sizeof(txt));
-        if (goal_status & LGF_COMPLETED) {
-          snprintf(PLRText[curline], sizeof(PLRText[curline]), "   %s:", txt);
-          snprintf(PLRVal[curline], sizeof(PLRVal[curline]), "%s", TXT_COMPLETED);
-        } else {
-          snprintf(PLRText[curline], sizeof(PLRText[curline]), "   %s:", txt);
-          snprintf(PLRVal[curline], sizeof(PLRVal[curline]), "%s", TXT_NOTCOMPLETEDYET);
-        }
+        auto goal_name = locdb->GetMsg(bank_name, std::string(txt) + lgoal::GOALNAME_SUFFIX, true);
+        snprintf(PLRText[curline], sizeof(PLRText[curline]), "   %s:", goal_name->c_str());
+        snprintf(PLRVal[curline], sizeof(PLRVal[curline]), "%s",
+          goal_status & LGF_COMPLETED ? TXT_COMPLETED : TXT_NOTCOMPLETEDYET);
         curline++;
       }
     }
@@ -569,7 +569,6 @@ int line_progress[MAX_PLR_LINES]; // This is where we currently are
 char line_replace[MAX_PLR_LINES]; // The character we replaced with a NULL. Draw this bright
 
 void PaintPLRSinglePlayerText() {
-
   const int TEXT_HEIGHT = 14;
   const int LEFT_COL = 50;
   const int RIGHT_COL = 450;

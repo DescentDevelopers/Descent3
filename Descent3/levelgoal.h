@@ -83,6 +83,12 @@ public:
       mem_free(m_desc);
   };
 
+  // Static suffixes for localization
+  static const std::string GOALNAME_SUFFIX;
+  static const std::string GOALITEM_SUFFIX;
+  static const std::string GOALDESC_SUFFIX;
+  static const std::string GOALCOMP_SUFFIX;
+
   int AddItem();
   bool DeleteItem(int index);
   bool ItemInfo(int index, char operation, char *type, int *handle, bool *done);
@@ -138,7 +144,7 @@ public:
   bool GoalSetName(int goal_index, const char *name);
   bool GoalSetItemName(int goal_index, const char *iname);
   bool GoalSetDesc(int goal_index, const char *desc);
-  bool GoalSetCompletionMessage(int goal_index, char *message);
+  bool GoalSetCompletionMessage(int goal_index, const char *message);
 
   int GoalGetName(int goal_index, char *name, int buffer_size);
   int GoalGetItemName(int goal_index, char *iname, int buffer_size);

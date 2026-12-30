@@ -1309,8 +1309,6 @@
 
 MD5 *Level_md5 = nullptr;
 
-char *LocalizeLevelName(const char *level);
-
 #define LEVEL_FILE_TAG "D3LV"
 
 // Lightmap remap array
@@ -2659,10 +2657,6 @@ void ReadInfoChunk(CFILE *fp, level_info &info) {
   strcpy(info.notes, "");
 
   cf_ReadString(info.name, sizeof(info.name), fp);
-
-  // Localize level name here...
-  strcpy(info.name, LocalizeLevelName(info.name));
-
   cf_ReadString(info.designer, sizeof(info.designer), fp);
   cf_ReadString(info.copyright, sizeof(info.copyright), fp);
   cf_ReadString(info.notes, sizeof(info.notes), fp);
@@ -5753,21 +5747,3 @@ int CountDataToPageIn() {
 }
 
 #endif
-
-char *LocalizeLevelName(const char *level) {
-  static char local_name[101];
-  local_name[0] = 0;
-
-  locdb->LoadBank("levelnames", "levelnames.msg");
-
-  const std::shared_ptr<std::string> message = locdb->GetMsg("levelnames", level);
-  if (message != D3::MessageBank::MISSING_BANK && message != D3::MessageBank::MISSING_STRING) {
-    strcpy(local_name, message->c_str());
-  } else {
-    // We didn't find it, so just use the original
-    strcpy(local_name, level);
-  }
-
-  locdb->FreeBank("levelnames");
-  return local_name;
-}

@@ -80,32 +80,25 @@
  * $NoKeywords: $
  */
 
-#include "TelComGoals.h"
-#include <stdlib.h>
-#include <string.h>
-#include <ctype.h>
-
-#include "cfile.h"
-#include "pserror.h"
-#include "ddio.h"
-#include "bitmap.h"
-
-#include "TelCom.h"
-#include "renderer.h"
-#include "game.h"
-#include "mem.h"
-#include "stringtable.h"
-#include "gametexture.h"
-#include "textaux.h"
-#include "TelComEfxStructs.h"
-#include "TelComEffects.h"
-#include "levelgoal.h"
-#include "textaux.h"
-#include "Mission.h"
-#include "Macros.h"
-#include "hlsoundlib.h"
-
 #include <algorithm>
+#include <cstdlib>
+#include <cstring>
+
+#include "Mission.h"
+#include "TelCom.h"
+#include "TelComEffects.h"
+#include "TelComEfxStructs.h"
+#include "TelComGoals.h"
+#include "bitmap.h"
+#include "ddio.h"
+#include "hlsoundlib.h"
+#include "levelgoal.h"
+#include "mem.h"
+#include "pserror.h"
+#include "pstring.h"
+#include "renderer.h"
+#include "stringtable.h"
+#include "textaux.h"
 
 #define TITLE_X 30 + TGminx
 #define VALUE_X 400 + TGminx
@@ -298,7 +291,7 @@ int FindHighlightedItem(int x, int y) {
 #define COLOR_INCOMPLETE GR_RGB(255, 40, 40)
 #define COLOR_FAILED GR_RGB(255, 255, 40)
 
-void TCGoalsRenderCallback(void) {
+void TCGoalsRenderCallback() {
   static bool active_alpha_in = false;
   static float active_alpha = ACTIVE_ALPHA_MAX;
 
@@ -388,6 +381,7 @@ void TCGoalsRenderCallback(void) {
   }
   y += (big_height + 15);
 
+  std::string bank_name = std::filesystem::path(Current_level->filename).stem().u8string();
   for (i = 0; i < TG_NumLines; i++) {
     goal_index = TG_SortedList[i];
     grtext_SetAlpha(255);
@@ -429,6 +423,7 @@ void TCGoalsRenderCallback(void) {
 
     // get the name of our goal
     Level_goals.GoalGetName(TG_Lines[goal_index].goal_index, buffer, GOAL_NAME_BUFFER_SIZE);
+    auto goal_name = locdb->GetMsg(bank_name, std::string(buffer) + lgoal::GOALNAME_SUFFIX, true);
 
     // clip goal_name to our max width
     //@@textaux_ClipString(width,buffer,1.0,UI_RIGHT_ARROW_CHAR);
@@ -439,7 +434,7 @@ void TCGoalsRenderCallback(void) {
     }
     //@@grtext_Printf(x,y,buffer);
     char wrap_buffer[BUFFER_SIZE];
-    textaux_WordWrap(buffer, wrap_buffer, width, SM_FONT);
+    textaux_WordWrap(goal_name->c_str(), wrap_buffer, width, SM_FONT);
     const char *nextline;
     char linebuffer[256];
     int wrap_y = y;
@@ -534,25 +529,22 @@ void TCGoalsRenderCallback(void) {
   int mouse_x, mouse_y;
   ddio_MouseGetState(&mouse_x, &mouse_y, nullptr, nullptr);
   int index = FindHighlightedItem(mouse_x, mouse_y);
-  char desc_buffer[1024], s_desc_buffer[1024], *ptr;
-  ptr = desc_buffer;
-  *ptr = '\0';
+  char s_desc_buffer[1024], *ptr;
 
   if (index != -1) {
 #define MIN_TOOLTIP_WIDTH 100
 #define MAX_TOOLTIP_WIDTH 300
 #define MIN_TOOLTIP_HEIGHT 40
     // we're over an item
+    Level_goals.GoalGetName(index, buffer, 1024);
+    auto goal_desc = locdb->GetMsg(bank_name, std::string(buffer) + lgoal::GOALDESC_SUFFIX, true);
 
-    Level_goals.GoalGetDesc(index, desc_buffer, 1024);
-    while (*ptr && (*ptr == ' ' || *ptr == '\t'))
-      ptr++;
-    if (strlen(ptr) > 0) {
-      int width = grtext_GetTextLineWidth(ptr);
+    if (strlen(goal_desc->c_str()) > 0) {
+      width = grtext_GetTextLineWidth(goal_desc->c_str());
 
       if (width > MAX_TOOLTIP_WIDTH)
         width = MAX_TOOLTIP_WIDTH;
-      textaux_WordWrap(ptr, s_desc_buffer, width - 45, SM_FONT);
+      textaux_WordWrap(goal_desc->c_str(), s_desc_buffer, width - 45, SM_FONT);
 
       int num_lines = 0;
       char *dptr = s_desc_buffer;
@@ -565,12 +557,12 @@ void TCGoalsRenderCallback(void) {
       ptr = s_desc_buffer;
 
       // figure out true width
-      const char *next_line = textaux_CopyTextLine(ptr, desc_buffer);
-      width = grtext_GetTextLineWidth(desc_buffer);
+      const char *next_line = textaux_CopyTextLine(ptr, buffer);
+      width = grtext_GetTextLineWidth(buffer);
       int t;
       while (next_line) {
-        next_line = textaux_CopyTextLine(next_line, desc_buffer);
-        t = grtext_GetTextLineWidth(desc_buffer);
+        next_line = textaux_CopyTextLine(next_line, buffer);
+        t = grtext_GetTextLineWidth(buffer);
         if (t > width)
           width = t;
       }
@@ -614,8 +606,8 @@ void TCGoalsRenderCallback(void) {
   if (TG_MouseOffset_x == -1) {
     // determine bottom-right x/y of mouse cursor
     uint16_t *data = bm_data(TC_cursor, 0);
-    int width = bm_w(TC_cursor, 0);
-    int index = width * bm_h(TC_cursor, 0) - 1;
+    width = bm_w(TC_cursor, 0);
+    index = width * bm_h(TC_cursor, 0) - 1;
     while (index > 0 && (!(data[index] & OPAQUE_FLAG)))
       index--;
 
@@ -648,13 +640,13 @@ void TCGoalsRenderCallback(void) {
       c_x = mouse_x + TG_MouseOffset_x + 10;
       c_y = mouse_y + TG_MouseOffset_y + 5;
 
-      next_line = textaux_CopyTextLine(ptr, desc_buffer);
+      next_line = textaux_CopyTextLine(ptr, buffer);
       while (next_line) {
-        grtext_Printf(c_x, c_y, desc_buffer);
-        next_line = textaux_CopyTextLine(next_line, desc_buffer);
+        grtext_Printf(c_x, c_y, buffer);
+        next_line = textaux_CopyTextLine(next_line, buffer);
         c_y += small_height;
       }
-      grtext_Printf(c_x, c_y, desc_buffer);
+      grtext_Printf(c_x, c_y, buffer);
       grtext_Flush();
     }
   }

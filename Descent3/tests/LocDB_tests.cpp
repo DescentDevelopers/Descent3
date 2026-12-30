@@ -109,6 +109,8 @@ TEST_F(LocDBTest, ValidMessagesMsg) {
 TEST_F(LocDBTest, NonExistentMsg) {
   EXPECT_EQ(loc->LoadBank("level4", "level4.msg"), 3);
   EXPECT_EQ(*loc->GetMsg("level4", "no_exist"), "Missing string");
+  EXPECT_EQ(*loc->GetMsg("level4", "no_exist", true), "no_exist");
+
 
   // "Debug1" not exist in fr_FR, English message should return
   loc->SetLanguage("fr_FR");
@@ -119,6 +121,7 @@ TEST_F(LocDBTest, NonExistentMsg) {
   EXPECT_EQ(loc->LoadBank("no_exist", "no_exist.msg"), 0);
   EXPECT_EQ(loc->GetCount(), 0);
   EXPECT_EQ(*loc->GetMsg("no_exist", "0"), "Missing bank");
+  EXPECT_EQ(*loc->GetMsg("no_exist", "0", true), "0");
 }
 
 TEST_F(LocDBTest, NotSupportedLangMsg) {
@@ -163,10 +166,12 @@ TEST_F(LocDBTest, NonExistentStr) {
   EXPECT_EQ(loc->LoadBank("no_support", "no_support"), 0);
   EXPECT_EQ(loc->GetCount(), 0);
   EXPECT_EQ(*loc->GetMsg("no_support", "0"), "Missing bank");
+  EXPECT_EQ(*loc->GetMsg("no_support", "0", true), "0");
 
   EXPECT_EQ(loc->LoadBank("no_exist", "no_exist.str"), 0);
   EXPECT_EQ(loc->GetCount(), 0);
   EXPECT_EQ(*loc->GetMsg("no_exist", "0"), "Missing bank");
+  EXPECT_EQ(*loc->GetMsg("no_exist", "0", true), "0");
 }
 
 TEST_F(LocDBTest, NotSupportedLangStr) {

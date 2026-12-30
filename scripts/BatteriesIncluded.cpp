@@ -29,7 +29,6 @@
 #include "DallasFuncs.h"
 
 #include "module.h"
-#include "pstypes.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -539,9 +538,8 @@ const char **Goal_names = nullptr;
 int *Goal_indexes = nullptr;
 
 // Global storage for level script messages
-#define TXT(MSG) Loc_GetMessageBank("BatteriesIncluded", MSG)
-#define ReadMessageFile(filename) Loc_LoadMessages("BatteriesIncluded", filename)
-#define ClearMessageList() Loc_FreeMessages("BatteriesIncluded")
+static const char *mod_name;
+#define TXT(MSG) Loc_GetMessageBank(mod_name, MSG)
 
 // ===============
 // InitializeDLL()
@@ -556,15 +554,7 @@ char STDCALL InitializeDLL(tOSIRISModuleInit *func_list) {
 
   ClearGlobalActionCtrs();
   dfInit();
-
-  // Build the filename of the message file
-  std::filesystem::path filename = "BatteriesIncluded.msg";
-  if (func_list->script_identifier != nullptr) {
-    filename = std::filesystem::path(func_list->script_identifier).stem().replace_extension(".msg");
-  }
-  if (!ReadMessageFile(filename)) {
-    mprintf(0, "ERROR: Could not load message file - %s\n", PATH_TO_CSTR(filename));
-  }
+  mod_name = func_list->script_identifier;
 
   int j;
 
@@ -613,7 +603,7 @@ char STDCALL InitializeDLL(tOSIRISModuleInit *func_list) {
 // =============
 // ShutdownDLL()
 // =============
-void STDCALL ShutdownDLL(void) { ClearMessageList(); }
+void STDCALL ShutdownDLL(void) {}
 
 // ===============
 // GetGOScriptID()

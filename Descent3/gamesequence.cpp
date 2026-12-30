@@ -1110,6 +1110,8 @@ extern bool IsRestoredGame;
 bool StartNewGame();        //	We start a game by using the current mission in memory.
 bool DoLevelIntro();        // shows movie and briefing
 void StartGameFromEditor(); // set up new game/new level stuff when playing from editor
+void LoadLevelText(const std::filesystem::path &level_filename); // Load the text (goal strings) for a level
+void StartLevel();          // starts the level, which has already been loaded
 void EndLevel(int state);   //	ends the current level.
 void RestartLevel();        // restarts the current level.
 void RunGameMenu();         // executes a game menu.
@@ -1440,7 +1442,17 @@ void DeleteAmbientObjects() {
   }
 }
 
-void LoadLevelText(const std::filesystem::path &level_filename);
+// Load the text (goal strings) for a level
+void LoadLevelText(const std::filesystem::path &level_filename) {
+  // First load level's messages
+  auto levelname = level_filename.stem().u8string();
+  std::transform(levelname.begin(), levelname.end(), levelname.begin(), [](unsigned char c) {
+    return std::tolower(c);
+  });
+  std::filesystem::path pathname = levelname;
+  pathname.replace_extension(".msg");
+  locdb->LoadBank(levelname, pathname);
+}
 
 // Starts the level, which has already been loaded
 void StartLevel() {
@@ -1760,6 +1772,12 @@ void FreeThisLevel() {
   ResetHUDMessages();
 
   DestroyDefaultBSPTree();
+
+  auto levelname = std::filesystem::path(Current_level->filename).stem().u8string();
+  std::transform(levelname.begin(), levelname.end(), levelname.begin(), [](unsigned char c) {
+    return std::tolower(c);
+  });
+  locdb->FreeBank(levelname);
 
   Level_started = false;
   IsRestoredGame = false;

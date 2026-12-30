@@ -1,0 +1,123 @@
+//////////////////////////////////////////////
+// D.A.L.L.A.S. Generated Message Table File
+//////////////////////////////////////////////
+
+NEXT_MESSAGE_ID_NUMBER     48
+
+// Message List
+1stInvalidPassOffense=KONTROLLPUNKT: "Gewährung der Sicherheitsfreigabe nicht möglich.  Bitte warten Sie auf Unterstützung."
+2ndInvalidPassOffense=KONTROLLPUNKT: "Sicherheitsfreigabe verweigert!  Sicherheitskräfte alarmiert!"
+AnotherTurretGone=GUIDEBOT: "Geschützturm der Peripherieverteidigung zerstört."
+ChemicalReactionAlert=GUIDEBOT: "GEFAHR!  Säurebehälter kontaminiert!  Biochemie-Alarm auf Ebene 4!  Hochsicherheitsebene evakuieren!"
+ChemicalReactionSwitches=GUIDEBOT: "Chemie-Sicherheitsabschottung wurde eingeleitet."
+ComputerDestroyed=GUIDEBOT: "Novaks Gefängnisdaten-Supercomputer wurde zerstört!"
+DontShootMe=SHUTTLE: "Immer sachte mit meinen Schutzschilden!"
+Empty=
+EndLevel=
+EscortShuttle=SHUTTLE:  "Ich könnte eine Eskorte jetzt gut gebrauchen."
+ForcefieldDown=SHUTTLE: "Das Kraftfeld ist deaktiviert, eskortieren Sie mich auf dem Weg zu Schweitzer."
+ForcefieldDownEarly=GUIDEBOT: "Das Kraftfeld im Gefangenentransferhangar wurde deaktiviert."
+G1MinSecurityPassB=Sicherheitspass G-1
+IncomingMessage=Eingehende Übertragung vom Shuttle...  (SHIFT-F8)
+InnerTowerForcefields=GUIDEBOT: "Kraftfelder deaktiviert."
+IntroMessage=Phobos - Novak Firmengefängnis
+LoadedSweitzer=SHUTTLE:  "Schweitzer ist an Bord, und wir sind bereit, um hier rauszukommen. Decken Sie mich!"
+LoadingSweitzer=SHUTTLE:  "Dann wollen wir den Doktor mal an Bord bringen."
+MaximumSecurityClearance=KONTROLLPUNKT: "Sicherheitsfreigabe für Hochsicherheitsebene gewährt."
+MediumSecurityClearance= KONTROLLPUNKT: "Sicherheitsfreigabe für mittlere Sicherheitsebene gewährt."
+MinimumSecurityClearance= KONTROLLPUNKT: "Sicherheitsfreigabe für Minimal-Sicherheitsebene gewährt."
+OneTurretDown=SHUTTLE: "O.K.! Einer der peripheren Geschütztürme ist runter; bleiben noch die anderen vier. Wir werden uns in einer nahegelegenen Schlucht aufhalten, bis Sie das Gebiet gesichert haben. Viel Glück."
+R1MaxSecurityPassC=Sicherheitspass R-1
+RecordsNodeDestroyed=GUIDEBOT: "Novak-Gefängnisdaten Ersatzknoten zerstört!"
+SECRETAREA= Sie haben einen geheimen Bereich gefunden!
+SecurityPassNotUsableHere=GUIDEBOT: "Dieser Sicherheitspass ist hier nicht anwendbar."
+SecurityPassReturned=GUIDEBOT: "Der Sicherheitspass wurde zu seinem Automaten zurückgeführt."
+ShuttleMoveToTower=SHUTTLE: "Die Peripherieverteidigung ist beseitigt und die Kraftfelder des Versorgungshangars sind deaktiviert. Ich fliege zum Hauptturm und erwarte Ihr Signal, wenn Sie Schweitzer gefunden haben.  Sieht so aus, als wäre der Versorgungshangar Ihre einzige Einstiegsmöglichkeit."
+ShuttleUnderAttack=SHUTTLE: "Uh, wir sind hier in was hineingeraten und könnten etwas Feuerunterstützung gut gebrauchen! Ich bin von Sicherheitstruppen umzingelt!"
+SPUDhasTheBall=SPM DRONE: "Transportiere Chemie-Kapsel."
+SPUDisBorn=GUIDEBOT: "Spezialproduktions-Mehrzweckdrone anfordern. Chemie-Kapsel produzieren."
+SPUDkilled=GUIDEBOT: "Spezialproduktions-Mehrzweckdrone terminieren."
+SPUDscores=GUIDEBOT: "Spezialproduktions-Mehrzweckdrone hat den Bereich verlassen."
+SupplyAlarm=GUIDEBOT: "Einer der Roboter hat einen lokalen Alarm ausgelöst!"
+SupplyAlarmPlayer=GUIDEBOT: "Der Schalter ist für unbefugtes Personal tabu."
+SweitzerMAX=SHUTTLE:  "Grossartig, Sie haben Dr. Schweitzer gefunden. Aber ich werde auf keinen Fall mit dieser alten Kiste in den Hochsicherheitstrakt fliegen.  Sie müssen eine Möglichkeit finden, Schweitzer an einen sichereren Ort zu bringen - am besten in die Minimal-Sicherheitsebene."
+SweitzerMINLockedOut=SHUTTLE:  "Gute Arbeit da drinnen.  Ich erwähne es nur ungern, aber ich habe hier noch ein Problem. Es gibt hier oben im Turm ein Kraftfeld, das deaktiviert werden muss, bevor ich reinkommen kann - tut mir leid."
+WhatTheHell=SHUTTLE: "Hey, ist da unten alles in Ordnung?!  Ich weiss zwar nicht, wie Sie das gemacht haben, aber es scheint, als ob sich das Gefängnis im Alarmzustand befindet. Dem Funkverkehr nach zu urteilen, wird eine Art Notfallevakuierung durchgeführt." 
+X1OldSecurityPassD=Sicherheitspass X-1 
+Y1MedSecurityPassA=Sicherheitspass Y-1 
+
+                                              
+// Goals
+
+Eliminate Perimeter Defenses_goalname=Die Peripherieverteidigung eliminieren 
+Eliminate Perimeter Defenses_goalitem=Luftabwehrbatterie
+Eliminate Perimeter Defenses_goaldesc=Um dem Rettungs-Shuttle die Annäherung an den Hauptgefängnisturm zu ermöglichen, müssen Sie die Peripherieverteidigung, die zur Vernichtung angreifender Schiffe installiert wurde, beseitigen. Eine Radarabtastung liess fünf solcher mit Luftabwehrbatterien besetzte Mini-Türme erkennen.
+Eliminate Perimeter Defenses_goalcomp=
+Gain entry to the Supply Hangar_goalname=Zugang zum Versorgungshangar erlangen
+Gain entry to the Supply Hangar_goalitem=Versorgungshangar
+Gain entry to the Supply Hangar_goaldesc=Der am Peripherieverteidigungssystem verursachte Schaden scheint eines der Kraftfelder kurzgeschlossen zu haben, so dass der Eingang zum Versorgungshangar jetzt offen steht. Obwohl der Hauptturm weit entfernt ist, besteht vielleicht die Möglichkeit, vom Versorgungshangar aus in den Turm einzudringen.
+Gain entry to the Supply Hangar_goalcomp=
+Get Security Pass R-1_goalname=Den Sicherheitspass R-1 finden 
+Get Security Pass R-1_goalitem=Sicherheitspass R-1 
+Get Security Pass R-1_goaldesc=Offensichtlich wird das interne Gefängnis-Sicherheitssystem mit einer Reihe von Sicherheitspässen betrieben, die Sie sich, wann immer möglich, aus den Automaten nehmen sollten. Möglicherweise werden Sie einen Berechtigungsnachweis benötigen, um später Zutritt zu bestimmten Gebieten des Gefängnisses zu bekommen.
+Get Security Pass R-1_goalcomp=
+Infiltrate the Main Prison Tower_goalname=In den Hauptgefängnisturm eindringen 
+Infiltrate the Main Prison Tower_goalitem=Gefängnisturm Wartungseingang
+Infiltrate the Main Prison Tower_goaldesc=Unter dem Novak Firmengefängnis, das auf dem porösen, von Säure zerfressenen Gestein der Mondoberfläche gebaut wurde, befindet sich ein Labyrinth aus kurvigen Höhlen. Eine der Höhlen erstreckt sich vom Versorgungshangar bis zum Wartungs- und Müllentsorgungssystem des Hauptturms. Wenn Sie diese Höhle durchfliegen, gelangen Sie zwar in den Turm, achten Sie aber auf die mit schiffszerfressender Säure gefüllten Teiche. 
+Infiltrate the Main Prison Tower_goalcomp=
+Get Security Pass G-1_goalname=Den Sicherheitspass G-1 finden
+Get Security Pass G-1_goalitem=Den Sicherheitspass G-1 finden
+Get Security Pass G-1_goaldesc=Die Verwendung des richtigen Sicherheitspasses sollte Sie durch alle Sicherheitskontrollpunkte bringen, auf die Sie stossen werden. Um einen Pass zu benutzen, müssen Sie in die Passaufnahmenische am Kontrollpunkt fliegen, den Pass aus Ihrem Inventar auswählen, und ihn in der Nische benutzen.
+Get Security Pass G-1_goalcomp=
+Enter the Minimum Security Level_goalname=In die Minimal-Sicherheitsebene vordringen
+Enter the Minimum Security Level_goalitem=Minimal-Sicherheits-Kontrollpunkt
+Enter the Minimum Security Level_goaldesc=Sicherheitskontrollpunkte sind darauf vorbereitet, mit fast allen Arten von Sicherheitsverstössen fertig zu werden, wenn sie entdeckt werden. Um an ihnen vorbeizukommen sollten Sie, neben der Benutzung des richtigen Passes, Ruhe bewahren und keine Aufmerksamkeit auf sich ziehen. Fliegen Sie entspannt.
+Enter the Minimum Security Level_goalcomp=
+Get Security Pass X-1_goalname=Den Sicherheitspass X-1 finden
+Get Security Pass X-1_goalitem=Sicherheitspass X-1
+Get Security Pass X-1_goaldesc=Sollten Sie an einem Kontrollpunkt den falschen Sicherheitspass verwenden, werden Sie wahrscheinlich das diensthabende Sicherheitspersonal davon überzeugen müssen, dass es nur ein Versehen war. Das ist nicht einfach, aber mit ein bisschen Überzeugungskraft wird man Ihnen sicher glauben.
+Get Security Pass X-1_goalcomp=
+Get Security Pass Y-1_goalname=Den Sicherheitspass Y-1 finden
+Get Security Pass Y-1_goalitem=Sicherheitspass Y-1
+Get Security Pass Y-1_goaldesc=Schlimmstes anzunehmendes Unglück: Sie müssen nicht nur die Wache eliminieren, sondern machen denselben Fehler nochmal, und verwenden den falschen Sicherheitspass. Wenn das passiert, übernimmt das Sicherheitssystem selbst und Sie können darauf wetten, dass Sie Gesellschaft bekommen werden.
+Get Security Pass Y-1_goalcomp=
+Enter the Medium Security Level_goalname=In die mittlere Sicherheitsebene vordringen 
+Enter the Medium Security Level_goalitem=Mittlerer Sicherheits-Kontrollpunkt 
+Enter the Medium Security Level_goaldesc=Sicherheitskontrollpunkte sind darauf vorbereitet, mit fast allen Arten von Sicherheitsverstössen fertig zu werden, wenn sie entdeckt werden. Um an ihnen vorbeizukommen sollten Sie, neben der Benutzung des richtigen Passes, Ruhe bewahren und keine Aufmerksamkeit auf sich ziehen. Fliegen Sie entspannt.
+Enter the Medium Security Level_goalcomp=
+Enter the Maximum Security Level_goalname=In die Hochsicherheitsebene vordringen
+Enter the Maximum Security Level_goalitem=Hochsicherheits-Kontrollpunkt
+Enter the Maximum Security Level_goaldesc=Sicherheitskontrollpunkte sind darauf vorbereitet, mit fast allen Arten von Sicherheitsverstössen fertig zu werden, wenn sie entdeckt werden. Um an ihnen vorbeizukommen sollten Sie, neben der Benutzung des richtigen Passes, Ruhe bewahren und keine Aufmerksamkeit auf sich ziehen. Fliegen Sie entspannt.
+Enter the Maximum Security Level_goalcomp=
+Locate Dr. Sweitzer's Cell_goalname=Dr. Schweitzers Zelle finden 
+Locate Dr. Sweitzer's Cell_goalitem=Dr. Schweitzer
+Locate Dr. Sweitzer's Cell_goaldesc=Finden Sie heraus, in welcher Hochsicherheitszelle sich Dr. Schweitzer befindet, und nehmen Sie Kontakt mit dem Rettungs-Shuttle auf, um weitere Anweisungen zu erhalten.
+Locate Dr. Sweitzer's Cell_goalcomp=
+Get Sweitzer transferred to Minimum Security_goalname=Schweitzers Verlegung zur Minimal-Sicherheitsebene erreichen
+Get Sweitzer transferred to Minimum Security_goalitem=Verwaltungs-Tor
+Get Sweitzer transferred to Minimum Security_goaldesc=Dr. Schweitzer zur Minimal-Sicherheit verlegen zu lassen klingt ziemlich unmöglich...man braucht Zugangscodes, eine Verlegungsgenehmigung und wahrscheinlich auch eine Unterschrift. Ausser... wenn man irgendwie eine Katastrophe erzeugen könnte, die jedermanns Evakuierung erfordern würde...
+Get Sweitzer transferred to Minimum Security_goalcomp=
+Find Sweitzer's Minimum Security Cell_goalname=Schweitzers Minimal-Sicherheitszelle finden
+Find Sweitzer's Minimum Security Cell_goalitem=Nochmal Schweitzer
+Find Sweitzer's Minimum Security Cell_goaldesc=Da sich das ganze Gefängnis jetzt im Alarmzustand befindet, scheint es, dass wir Dr. Schweitzers Verlegung in eine Minimal-Sicherheitszelle erreicht haben. Wenn Sie ihn jetzt nochmal finden können, ohne getötet zu werden, können wir mit der Mission fortfahren.
+Find Sweitzer's Minimum Security Cell_goalcomp=
+Deactivate the Main Tower Hangar Forcefield_goalname=Das Hangarkraftfeld im Hauptturm deaktivieren 
+Deactivate the Main Tower Hangar Forcefield_goalitem=Hangarkraftfeld
+Deactivate the Main Tower Hangar Forcefield_goaldesc=Leider ist das Rettungs-Shuttle auf ein weiteres Hindernis gestossen. Helfen Sie dem Shuttle, indem Sie das Kraftfeld deaktivieren, das es am Eindringen in das Gefängnis hindert. Dann sollte Schweitzers Befreiungsversuch nichts mehr im Wege stehen.
+Deactivate the Main Tower Hangar Forcefield_goalcomp=
+Rescue Dr. Sweitzer_goalname=Dr. Schweitzer befreien
+Rescue Dr. Sweitzer_goalitem=Dr. Schweitzer
+Rescue Dr. Sweitzer_goaldesc=Unsere Mission ist es, Dr. Karl Schweitzer aus dem Novak Firmengefängnis zu befreien.
+Rescue Dr. Sweitzer_goalcomp=
+Exit the Prison_goalname=Das Gefängnis verlassen
+Exit the Prison_goalitem=der nächste Ausgang
+Exit the Prison_goaldesc=Jetzt, da wir Schweitzer haben, müssen wir ihn hier unbedingt lebend rausbringen. Auf geht's! Beeilung!
+Exit the Prison_goalcomp=
+Destroy all Prison Records Databanks_goalname=Alle Gefängnisdatenbanken zerstören 
+Destroy all Prison Records Databanks_goalitem=Gefängnisdatenbanken
+Destroy all Prison Records Databanks_goaldesc=Durch die Zerstörung von Novaks Gefängnisdatenbanken wird Schweitzers Verschwinden nicht auffallen. Es wird einige Zeit dauern, bis sie alle Daten wieder beisammen haben und bemerken, dass er entkommen ist.
+Destroy all Prison Records Databanks_goalcomp=
+Find the Rescue Shuttle_goalname=Das Rettungs-Shuttle finden
+Find the Rescue Shuttle_goalitem=Rettungs-Shuttle
+Find the Rescue Shuttle_goaldesc=Verwenden Sie den Guide-Bot, um das Rettungs-Shuttle zu finden, wenn Sie ihn brauchen sollten.
+Find the Rescue Shuttle_goalcomp=

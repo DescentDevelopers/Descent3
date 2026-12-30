@@ -63,10 +63,13 @@ public:
    * Get message from specified bank
    * @param bank_name bank name
    * @param id string id
-   * @return message according supplied id. If there no such id, "Missing string" will be returned.
+   * @param return_id_on_failure enforce string id return (false by default)
+   * @return message according supplied id. If there no such id, and return_id_on_failure is set,
+   * string id will be returned. Otherwise, "Missing string" will be returned.
    * If there no such bank, "Missing bank" will be returned.
    */
-  std::shared_ptr<std::string> GetMsg(const std::string &bank_name, const std::string &id);
+  std::shared_ptr<std::string> GetMsg(const std::string &bank_name, const std::string &id,
+    bool return_id_on_failure = false);
 
   /**
    * Get count of available messages

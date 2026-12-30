@@ -1,0 +1,107 @@
+//////////////////////////////////////////////
+// D.A.L.L.A.S. Generated Message Table File
+//////////////////////////////////////////////
+
+NEXT_MESSAGE_ID_NUMBER     52
+
+// Message List
+ActivatedMatcen=GUIDEBOT: "Materialization Center Activated!"
+Arena1Defeated=GUIDEBOT: "Level 1 Arena defeated.  You are authorized to proceed to Level 2!"
+Arena1Enter=Level 1 Arena| Prepare for battle!
+Arena2Defeated=GUIDEBOT: "Level 2 Arena defeated.  You are authorized to proceed to Level 3!"
+Arena2Enter=Level 2 Arena| Prepare for battle!
+Arena3Defeated=GUIDEBOT: "Level 3 Arena defeated.  You are authorized to proceed to Level 4!"
+Arena3Enter=Level 3 Arena| Prepare for battle!
+Arena4Defeated=GUIDEBOT: "Level 4 Arena defeated.  You are authorized to proceed to Championship Arena!"
+Arena4Defeated2=GUIDEBOT: "Access granted to all areas!"
+Arena4Enter=Level 4 Arena| Prepare for combat!
+Arena4Enter2=Level 4 Arena Part 2| A bonus awaits!
+ArenaChamp=GUIDEBOT: "Proving Grounds champion defeated!  Access to the surface granted!"
+CowFFDisable=GUIDEBOT: "Forcefield sequence completed!"
+CowPipeActive=GUIDEBOT: "Control generator activated!"
+DoorUnlocked=Door Unlocked!
+EmergencyOverride=GUIDEBOT: "Emergency override activated.  All security forcefields disabled."
+EndBossBegin=Championship Arena| Prepare for Battle!
+EndLevel=
+EscapedDestroyed=GUIDEBOT: "One more generator left to destroy!"
+EscapedDestroyed2=GUIDEBOT: "You successfully escaped from the holding mechanism!"
+EscapedTorture=GUIDEBOT: "Torture mechanism destroyed!"
+EscapeTorture2=GUIDEBOT: "The forcefield generators should be vulnerable now!"
+Forcefield=Forcefields deactivated!
+GonnaClean=WARNING: Control generators destroyed!  Activating heat-cleansing system!
+Guards1=One contender eliminated!
+Guards2=Two contenders left to eliminate!
+Guards3=One contender left to eliminate!
+IntroMessage=Charon - PTMC Proving Grounds
+L1Door=Level 1 Key Required!
+L2Door=Level 2 Key Required!
+L3Door=Level 3 Key Required!
+L4Door=Level 4 Key Required!
+Level1Key=Level 1 Key
+Level2Key=Level 2 Key
+Level3Key=Level 3 Key
+Level4Key=Level 4 Key
+LevelStarted=GUIDEBOT: "Get to the Proving Grounds as quickly as possible!  That's your only chance of escape!  Fight your way back to the surface!"
+MainFFDeactivated=GUIDEBOT: "Main arena competitors eliminated.  The final competitor may now enter championship arena!"
+MainGuards=GUIDEBOT: "You'll need to eliminate the contenders before you qualify for championship arena!"
+RecoveredSecret=RECOVERED: Old data cartridge.  Guidebot scanning for information...
+RedUnitsArmed=GUIDEBOT: "Control Units armed and ready for detonation!"
+RepairActivated=GUIDEBOT: "Repair Facilities Reactivated!"
+RepairDeactivated=GUIDEBOT: "Repair Facilities Deactivated!"
+RepairingShip=Repairing your ship's shields| back to full strength!
+SecretData=This cartridge is pretty worn and badly rusted, but your Guidebot manages to extract some data that may be useful.  It refers to some sort of Covert Industrial Complex that doesn't appear on any of your nav charts.  It may be worth checking out later.
+SRepairInit=GUIDEBOT: "Repair unit calibration off.  Please reinitialize!"
+// Goals
+
+Escape from the firetrap_goalname=Escape from the firetrap
+Escape from the firetrap_goalitem=Firetrap Room
+Escape from the firetrap_goaldesc=Figure out how to avoid getting burnt to death
+Escape from the firetrap_goalcomp=
+Disable the security forcefield_goalname=Disable the security forcefield
+Disable the security forcefield_goalitem=Security control center
+Disable the security forcefield_goaldesc=Disable the security forcefield that leads to PTMC proving grounds
+Disable the security forcefield_goalcomp=
+Defeat Level 1 Arena_goalname=Defeat Level 1 Arena
+Defeat Level 1 Arena_goalitem=Arena 1 Entrance
+Defeat Level 1 Arena_goaldesc=Defeat the champion of Level 1 
+Defeat Level 1 Arena_goalcomp=
+Defeat Level 2 Arena_goalname=Defeat Level 2 Arena
+Defeat Level 2 Arena_goalitem=Arena 2 Entrance
+Defeat Level 2 Arena_goaldesc=Defeat the champion of Level 2
+Defeat Level 2 Arena_goalcomp=
+Defeat Level 3 Arena_goalname=Defeat Level 3 Arena
+Defeat Level 3 Arena_goalitem=Arena 3 Entrance
+Defeat Level 3 Arena_goaldesc=Defeat the champion of Level 3
+Defeat Level 3 Arena_goalcomp=
+Defeat Level 4 Arena_goalname=Defeat Level 4 Arena
+Defeat Level 4 Arena_goalitem=Arena 4 Entrance
+Defeat Level 4 Arena_goaldesc=Defeat the champion of Level 4
+Defeat Level 4 Arena_goalcomp=
+Eliminate Championship Competitors_goalname=Eliminate Championship Competitors
+Eliminate Championship Competitors_goalitem=Championship Arena Entrance
+Eliminate Championship Competitors_goaldesc=Destroy the competition so you can face the Proving Grounds Champion
+Eliminate Championship Competitors_goalcomp=
+Defeat the Proving Grounds Champion_goalname=Defeat the Proving Grounds Champion
+Defeat the Proving Grounds Champion_goalitem=Proving Grounds Champion
+Defeat the Proving Grounds Champion_goaldesc=Defeat the Proving Grounds Champion to gain freedom to the surface
+Defeat the Proving Grounds Champion_goalcomp=
+Escape from the Proving Grounds_goalname=Escape from the Proving Grounds
+Escape from the Proving Grounds_goalitem=Proving Grounds
+Escape from the Proving Grounds_goaldesc=Work your way through the Proving Grounds to escape from PTMC
+Escape from the Proving Grounds_goalcomp=
+Acquire Level 1 Key_goalname=Acquire Level 1 Key
+Acquire Level 1 Key_goalitem=Level 1 Key
+Acquire Level 1 Key_goaldesc=Get the Level 1 Key
+Acquire Level 1 Key_goalcomp=
+Acquire Level 2 Key_goalname=Acquire Level 2 Key
+Acquire Level 2 Key_goalitem=Level 2 Key
+Acquire Level 2 Key_goaldesc=Get the Level 2 Key
+Acquire Level 2 Key_goalcomp=
+Acquire Level 3 Key_goalname=Acquire Level 3 Key
+Acquire Level 3 Key_goalitem=Level 3 Key
+Acquire Level 3 Key_goaldesc=Get the Level 3 Key
+Acquire Level 3 Key_goalcomp=
+Acquire Level 4 Key_goalname=Acquire Level 4 Key
+Acquire Level 4 Key_goalitem=Level 4 Key
+Acquire Level 4 Key_goaldesc=Get the Level 4 Key
+Acquire Level 4 Key_goalcomp=

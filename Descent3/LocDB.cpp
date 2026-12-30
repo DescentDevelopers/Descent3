@@ -50,6 +50,7 @@ size_t LocDB::LoadBank(const std::string &name, const std::filesystem::path &mes
     m_total_count += count;
     m_banks.insert_or_assign(name, std::move(bank));
   }
+  LOG_INFO.printf("Loaded %zu messages to %s from ", count, name.c_str()) << message_file;
 
   return count;
 }
@@ -59,6 +60,7 @@ void LocDB::FreeBank(const std::string &name) {
     m_total_count -= m_banks.at(name)->GetCount();
   }
   m_banks.erase(name);
+  LOG_INFO << "Unloaded messages from " << name;
 }
 
 std::string LocDB::GetLanguage(){
@@ -78,14 +80,18 @@ size_t LocDB::SetLanguage(const std::string &language) {
   return m_total_count;
 }
 
-std::shared_ptr<std::string> LocDB::GetMsg(const std::string &bank_name, const std::string &id) {
+std::shared_ptr<std::string> LocDB::GetMsg(const std::string &bank_name, const std::string &id,
+    bool return_id_on_failure) {
   if (m_banks.find(bank_name) == m_banks.end()) {
     LOG_WARNING << "Bank " << bank_name << " not found";
-    return MessageBank::MISSING_BANK;
+    return return_id_on_failure ? std::make_shared<std::string>(id): MessageBank::MISSING_BANK;
   }
   std::shared_ptr<std::string> result = m_banks.at(bank_name)->GetMessage(id);
   if (result == MessageBank::MISSING_STRING) {
     LOG_WARNING << "Message " << bank_name << ":" << id << " not found";
+    if (return_id_on_failure) {
+      return std::make_shared<std::string>(id);
+    }
   }
   return result;
 }
